@@ -276,9 +276,9 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const CARDS={}; const BYCH={};
 CH.forEach((c,ci)=>{BYCH[c.id]=[];c.cards.forEach((k,i)=>{const id=k._id||c.id+'-'+i;CARDS[id]={id,ch:c.id,ci,q:k[0],a:k[1],e:k[2]||'',w:k[3]||null};BYCH[c.id].push(id)})});
 for(const ch in SECMAP)(SECMAP[ch]||[]).forEach((ids,si)=>ids.forEach(id=>{if(CARDS[id]&&CARDS[id].s==null)CARDS[id].s=si}));
-const IMGSEC={charts:[null,'c08','c21','c12','sd21']};
+const IMGSEC={charts:[null,null,null,null,null,null,null,'c08','c21','c12','sd21']};
 for(const ch in QB){const ci=CH.findIndex(c=>c.id===ch);if(ci<0)continue;const ids=[];
-  QB[ch].forEach((x,n)=>{const id='x-'+ch+'-'+n;const ans=x[4];const fx=ans!=null;const ai=fx?ans:0;const o=x[2];
+  QB[ch].forEach((x,n)=>{if(!x)return;const id='x-'+ch+'-'+n;const ans=x[4];const fx=ans!=null;const ai=fx?ans:0;const o=x[2];
     CARDS[id]={id,ch,ci,q:x[1],a:o[ai],w:o.filter((_,j)=>j!==ai),e:x[3]||'',s:x[0],qb:1,un:!!x.untaught,fixed:fx?o.slice():null,img:x[5]||(IMGSEC[ch]&&IMGSEC[ch][x[0]])||null,loc:(ch==='charts'&&typeof CHLOC!=='undefined'&&CHLOC[n])||null};ids.push(id)});
   BYCH[ch]=ids.concat(BYCH[ch])}
 const LET='אבגדהו';

@@ -100,7 +100,7 @@ Object.keys(at).forEach(k=>{const [ch,i]=[k.slice(0,k.lastIndexOf('_')),+k.slice
 window.GLOSSAT=[];G.forEach(g=>{const f=first[g[0]];if(f)g[3].filter(lat).forEach(k=>window.GLOSSAT.push([k,f[0],f[1]]))});
 DIAG.glossary='<div class="tcap">מילון מושגים</div><table class="dtbl"><thead><tr><th>מושג</th><th>מה זה</th></tr></thead><tbody>'+G.slice().sort((a,b)=>a[0].localeCompare(b[0],'he')).map(row).join('')+'</tbody></table>';
 // term questions (only for terms not already asked "what is")
-const asked=g=>Object.values(QB).some(qs=>qs.some(q=>/מה זה|מה המשמעות|פירושו|מה הכוונה/.test(q[1])&&has(q[1],g)));
+const asked=g=>Object.values(QB).some(qs=>qs.some(q=>q&&/מה זה|מה המשמעות|פירושו|מה הכוונה/.test(q[1])&&has(q[1],g)));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 G.forEach(g=>{const f=first[g[0]];if(!f||asked(g)||!QB[f[0]])return;
  const pool=G.filter(o=>o!==g&&o[2]!==g[2]);const pos=x=>ORD.indexOf(x[0])*100+x[1];const same=pool.filter(o=>first[o[0]]&&first[o[0]][0]===f[0]&&pos(first[o[0]])<=pos(f));

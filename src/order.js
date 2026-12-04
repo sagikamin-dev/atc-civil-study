@@ -14,7 +14,7 @@ const POS={};ORDER.forEach((ch,i)=>POS[ch]=i);
 const GAT={};(window.GLOSSAT||[]).forEach(([k,ch,i])=>{const K=k.toUpperCase();const p=POS[ch]*100+i;if(GAT[K]===undefined||p<GAT[K])GAT[K]=p});
 const taughtAt=(ch,t,tok)=>{const K=tok.toUpperCase();if(GAT[K]!==undefined)return POS[ch]*100+t>=GAT[K];return taughtIn(cum(ch,t),tok)};
 const UNT=[];
-Object.keys(QB).forEach(ch=>{if(!TX[ch]||ch==='charts')return;QB[ch].forEach(q=>{const tk=tokens(q);if(!tk.length)return;
+Object.keys(QB).forEach(ch=>{if(!TX[ch]||ch==='charts')return;QB[ch].forEach(q=>{if(!q)return;const tk=tokens(q);if(!tk.length)return;
  let t=q[0];while(t<TX[ch].length&&!tk.every(k=>taughtAt(ch,t,k)))t++;
  if(t>=TX[ch].length){q.untaught=tk.filter(k=>!taughtAt(ch,TX[ch].length-1,k));UNT.push([ch,q[0],q.untaught.join(','),q[1].slice(0,60)])}
  else if(t>q[0])q[0]=t})});
