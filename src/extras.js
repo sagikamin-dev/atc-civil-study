@@ -81,3 +81,43 @@ QB.rbook.push(
 [10,'מה מייצגת האות S השנייה ב-ASSIST?',['Support, לעזור לטייס בכל דרך','Silence, שקט בתדר','Separate, הפרדה','Speed, מהירות'],'Acknowledge, Separate, Silence, Inform, Support, Time.'],
 [3,'מה מהבאים אינו תנאי להעברת שליטה בלי תיאום מוקדם?',['שני הבקרים יושבים באותו חדר','המטוס בכיסוי המכ"מ של המקבל','תוכנית הטיסה והקוד ידועים למקבל','נקודת המעבר קבועה בכתב הסכמה'],'אם הבקרים לא יושבים יחד, צריך קשר טלפוני רציף. ישיבה באותו חדר אינה תנאי.']);
 })();
+// animated axes (replaces the static drawing)
+(function(){
+const plane=(hl)=>`<svg class="ax-pl" viewBox="0 0 120 140" width="120" height="140">
+ <rect x="54" y="8" width="12" height="118" rx="6" fill="#dfe8f1"/>
+ <path d="M60 46 L6 72 L6 80 L60 66 L114 80 L114 72 Z" fill="#c9d6e3"/>
+ <rect x="6" y="72" width="22" height="8" fill="${hl==='roll'?'#ffb43c':'#9fb3c6'}" transform="skewY(0)"/>
+ <rect x="92" y="72" width="22" height="8" fill="${hl==='roll'?'#ffb43c':'#9fb3c6'}"/>
+ <path d="M60 112 L36 124 L36 128 L60 122 L84 128 L84 124 Z" fill="#c9d6e3"/>
+ <rect x="38" y="125" width="44" height="4" fill="${hl==='pitch'?'#ffb43c':'#9fb3c6'}"/>
+ <circle cx="60" cy="62" r="3.5" fill="#4fb0ff"/></svg>`;
+const fin=(hl)=>`<div class="ax-fin"><svg viewBox="0 0 30 22" width="30" height="22"><path d="M0 0 L26 8 L26 16 L0 22 Z" fill="#c9d6e3"/><rect x="2" y="16" width="24" height="6" fill="${hl==='yaw'?'#ffb43c':'#9fb3c6'}"/></svg></div>`;
+const card=(k,t,en,ax,ctl,move)=>`<div class="ax-card"><div class="ax-t">${t} <span>(${en})</span></div>
+ <div class="ax-scene"><div class="ax-cam"><div class="ax-axis ax-${ax}"></div><div class="ax-p ax-a-${k}">${plane(k)}${fin(k)}</div></div></div>
+ <div class="ax-c">סביב <b>${ax==='long'?'ציר האורך':ax==='lat'?'ציר הרוחב':'הציר האנכי'}</b>: ${ax==='long'?'קו מהאף לזנב':ax==='lat'?'קו מקצה כנף לקצה כנף':'קו מלמעלה למטה דרך מרכז הכובד'}</div>
+ <div class="ax-c">שולט: <b>${ctl}</b> · ${move}</div></div>`;
+DIAG.axes=`<style>
+.ax-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.ax-card{background:var(--bg2,#0b1620);border:1px solid var(--line,#24384a);border-radius:12px;padding:10px;text-align:center}
+.ax-t{font-weight:700;color:var(--amber2,#ffc46b);font-size:16px}.ax-t span{color:var(--mute,#8aa);font-weight:400;font-size:13px}
+.ax-c{font-size:13.5px;margin-top:4px;line-height:1.5}.ax-c b{color:#ffd28a}
+.ax-scene{height:170px;perspective:700px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ax-cam{position:relative;width:120px;height:140px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-30deg)}
+.ax-p{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:60px 62px}
+.ax-pl{position:absolute;inset:0}
+.ax-fin{position:absolute;left:60px;top:104px;width:30px;height:22px;transform-origin:0 50%;transform:rotateY(-90deg)}
+.ax-axis{position:absolute;background:#ffb43c;box-shadow:0 0 8px #ffb43c}
+.ax-long{left:59px;top:-30px;width:2px;height:200px}
+.ax-lat{top:61px;left:-40px;height:2px;width:200px}
+.ax-vert{left:59px;top:-28px;width:2px;height:180px;transform-origin:1px 90px;transform:rotateX(90deg)}
+@keyframes axRoll{0%,100%{transform:rotateY(-35deg)}50%{transform:rotateY(35deg)}}
+@keyframes axPitch{0%,100%{transform:rotateX(-28deg)}50%{transform:rotateX(28deg)}}
+@keyframes axYaw{0%,100%{transform:rotateZ(-30deg)}50%{transform:rotateZ(30deg)}}
+.ax-a-roll{animation:axRoll 3.2s ease-in-out infinite}.ax-a-pitch{animation:axPitch 3.2s ease-in-out infinite}.ax-a-yaw{animation:axYaw 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ax-a-roll{transform:rotateY(30deg)}.ax-a-pitch{transform:rotateX(25deg)}.ax-a-yaw{transform:rotateZ(25deg)}.ax-p{animation:none!important}}
+</style><div class="ax-wrap">
+${card('roll','גלגול','Roll','long','מאזנות (בקצות הכנפיים)','כנף אחת עולה, השנייה יורדת')}
+${card('pitch','עלרוד','Pitch','lat','הגה גובה (בזנב האופקי)','האף עולה ויורד')}
+${card('yaw','סבסוב','Yaw','vert','הגה כיוון (דוושות)','האף זז ימינה ושמאלה')}
+</div><div class="tcap" style="text-align:center">הקו הכתום הוא הציר. המטוס מסתובב סביבו. החלק הכתום במטוס הוא ההגה ששולט בתנועה.</div>`;
+})();
