@@ -184,11 +184,80 @@ h3.sec{font-size:14px;color:var(--mute);font-weight:600;margin:26px 2px 10px;let
   .ch .acts .btn{flex:1}
   .strip .q{font-size:17.5px}
 }
+.strip .q,.chk .q,.qq{white-space:pre-line}
+.chart{position:relative;margin:0 0 12px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.chart img{display:block;width:100%;max-height:340px;object-fit:contain;cursor:zoom-in;background:#fff}
+.chart .zb{position:absolute;bottom:8px;left:8px;background:rgba(8,18,28,.85);color:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px}
+.xbtn{margin-top:10px}
+.xbox{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-right:3px solid var(--amber);border-radius:12px;padding:14px;font-size:15px;line-height:1.6}
+.xbox h4{margin:12px 0 6px;color:var(--amber2);font-size:16px}
+.xbox .ans{margin:2px 0}.xbox .ans b{color:var(--green)}.xbox .ans.me b{color:var(--red)}
+.xbox p{margin:6px 0}.xbox ul{padding-right:18px;margin:6px 0}.xbox li{margin:4px 0}
+.xbox .fig{background:var(--bg2)}
+#zoom{position:fixed;inset:0;z-index:90;background:rgba(3,8,14,.96);display:none;touch-action:none;overflow:hidden}
+#zoom.on{display:block}
+#zoom img{position:absolute;top:0;left:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;background:#fff;max-width:none}
+#zoom .zt{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;justify-content:space-between;z-index:2}
+#zoom .zt div{display:flex;gap:8px}
+#zoom .zt button{background:rgba(16,30,44,.92);color:#fff;border:1px solid var(--line);border-radius:10px;min-width:44px;height:44px;font-size:18px;padding:0 12px}
+#zoom .zh{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:var(--mute);font-size:12.5px}
+#chatFab{position:fixed;bottom:16px;left:14px;z-index:60;background:var(--amber);color:#1a1205;border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;opacity:.95;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#chat{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
+#chat.on{display:flex}
+#chat .ch-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+#chat .ch-top b{font-size:17px}
+#chat .ch-top .btn{white-space:nowrap}
+#chat .ch-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+#chat .m{padding:11px 13px;border-radius:14px;line-height:1.6;font-size:15.5px;white-space:pre-wrap;max-width:92%}
+#chat .m.u{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
+#chat .m.a{align-self:flex-end;background:#13283a;border:1px solid #24435c;border-right:3px solid var(--amber)}
+#chat .m.n{align-self:center;color:var(--mute);font-size:13.5px;text-align:center;background:none;white-space:normal}
+#chat .ctx{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;white-space:pre-line}
+#chat .src{font-size:12.5px;color:var(--mute);margin-top:6px}
+#chat .sugg{display:flex;flex-wrap:wrap;gap:8px}
+#chat .sugg button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13.5px;color:inherit}
+#chat .ch-in{display:flex;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--line);max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+#chat textarea{flex:1;resize:none;background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;min-height:46px;max-height:140px}
+#chat .lsec{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;white-space:normal}
+#chat .lsec h4{margin:0 0 6px;color:var(--amber2)} #chat .lsec ul{margin:0;padding-right:18px}
+.askx{margin-top:8px}
+#app{padding-bottom:70px}
+.chart{display:flex;justify-content:center}
+.chart .cw{position:relative;display:inline-block;max-width:100%;line-height:0}
+.chart .cw img{width:auto;height:auto;max-width:100%;max-height:340px;object-fit:initial}
+.mk{position:absolute;border:3px solid #ff2fb0;border-radius:6px;box-shadow:0 0 0 3px rgba(255,47,176,.25),0 0 18px rgba(255,47,176,.6);pointer-events:none;animation:mkp 1.2s ease-in-out 3}
+@keyframes mkp{50%{box-shadow:0 0 0 8px rgba(255,47,176,.15),0 0 28px rgba(255,47,176,.9)}}
+#zmk{display:none;z-index:1}
+.locb{margin-top:10px;border-color:rgba(255,47,176,.6)!important}
+.locn{font-size:13.5px;color:#ffb3e3;margin-top:6px}
+.pod-now{background:var(--panel);border:1px solid var(--line);border-right:3px solid var(--amber);border-radius:16px;padding:16px;margin:12px 0}
+.pod-now .lbl{color:var(--mute);font-size:13px;margin-bottom:6px}
+.pod-now .txt{font-size:19px;line-height:1.6;min-height:92px}
+.pod-ctl{display:flex;gap:10px;justify-content:center;align-items:center;margin:10px 0}
+.pod-ctl button{border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:inherit;width:58px;height:58px;font-size:22px}
+.pod-ctl #pPlay{width:84px;height:84px;font-size:32px;background:var(--amber);color:#1a1205;border:0}
+.pod-opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pod-bar{height:6px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-top:6px}.pod-bar i{display:block;height:100%;background:var(--amber)}
+.tcap{font-size:13px;color:var(--mute);margin:10px 0 6px}
+.dtbl td b{color:var(--amber2)}
+.tbgrp{margin:18px 0 8px;font-size:18px}
+.tbnav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.focus{background:linear-gradient(180deg,rgba(255,180,60,.10),rgba(255,180,60,.04));border:1px solid rgba(255,180,60,.35);border-radius:14px;padding:12px 14px;margin:10px 0 14px}
+.focus .fh{font-weight:700;color:var(--amber2);margin-bottom:6px;font-size:15px}
+.focus ul{margin:0;padding-right:18px}.focus li{margin:5px 0;line-height:1.55}
+.focus b{color:#ffd28a}
+.sec-block .focus{margin-top:8px}
+details.allp summary{cursor:pointer;color:var(--mute);font-size:13.5px;margin-top:6px}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast"></div>
+<button id="chatFab">💬 שאל על החומר</button>
+<div id="chat"><div class="ch-top"><b>שאל על החומר</b><div class="row" style="gap:6px"><button class="btn ghost" id="chNew" style="padding:6px 8px">שיחה חדשה</button><button class="btn ghost" id="chX" style="padding:6px 8px">✕ סגור</button></div></div>
+<div class="ch-log" id="chLog"></div>
+<div class="ch-in"><textarea id="chIn" rows="1" placeholder="למשל: מה ההבדל בין Class C ל-Class D?"></textarea><button class="btn pri" id="chGo">שלח</button></div></div>
+<div id="zoom"><div class="zt"><button id="zx">✕ סגור</button><div><button id="zm">−</button><button id="zr">↺</button><button id="zp">+</button></div></div><img id="zi" alt=""><div class="mk" id="zmk"></div><div class="zh">גלגלת או צביטה = זום · גרירה = הזזה · לחיצה כפולה = הגדלה</div></div>
 <script>
 /*DATA*/
 </script>
@@ -199,13 +268,48 @@ const MASTER_BOX=3;
 const KEY='atc-civil-course-v1';
 const $=s=>document.querySelector(s);
 const app=$('#app');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\d[\d,.]*\s?\(\d[\d,.]*\)/g,m=>'<span dir="ltr" style="unicode-bidi:isolate">'+m+'</span>');
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 // ---------- cards ----------
 const CARDS={}; const BYCH={};
 CH.forEach((c,ci)=>{BYCH[c.id]=[];c.cards.forEach((k,i)=>{const id=k._id||c.id+'-'+i;CARDS[id]={id,ch:c.id,ci,q:k[0],a:k[1],e:k[2]||'',w:k[3]||null};BYCH[c.id].push(id)})});
+for(const ch in SECMAP)(SECMAP[ch]||[]).forEach((ids,si)=>ids.forEach(id=>{if(CARDS[id]&&CARDS[id].s==null)CARDS[id].s=si}));
+const IMGSEC={charts:[null,'c08','c21','c12','sd21']};
+for(const ch in QB){const ci=CH.findIndex(c=>c.id===ch);if(ci<0)continue;const ids=[];
+  QB[ch].forEach((x,n)=>{const id='x-'+ch+'-'+n;const ans=x[4];const fx=ans!=null;const ai=fx?ans:0;const o=x[2];
+    CARDS[id]={id,ch,ci,q:x[1],a:o[ai],w:o.filter((_,j)=>j!==ai),e:x[3]||'',s:x[0],qb:1,fixed:fx?o.slice():null,img:x[5]||(IMGSEC[ch]&&IMGSEC[ch][x[0]])||null,loc:(ch==='charts'&&typeof CHLOC!=='undefined'&&CHLOC[n])||null};ids.push(id)});
+  BYCH[ch]=ids.concat(BYCH[ch])}
+const LET='אבגדהו';
+function optList(c){return c.fixed?c.fixed.slice():shuffle([c.a].concat(c.w))}
+function optsHTML(opts){return opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${LET[k]}</span><span>${esc(o)}</span></button>`).join('')}
+function chartHTML(key){return IMG[key]?`<div class="chart"><div class="cw" data-k="${key}"><img src="${IMG[key]}" data-zoom="${key}" alt="דפית"></div><button class="zb" data-zoom="${key}">🔍 הגדל</button></div>`:''}
+const IMGWH={c08:[1657,2560],c21:[1402,2095],c12:[768,1024],sd21:[1382,2057]};
+function locHTML(id){const c=CARDS[id];if(!c.loc)return '';return `<button class="btn sec block locb" data-loc="${id}">📍 הראה איפה זה כתוב בדפית</button>${c.loc[5]?`<div class="locn">${esc(c.loc[5])}</div>`:''}`}
+function markChart(root,id){const c=CARDS[id];if(!c.loc)return;const L=c.loc,wh=IMGWH[L[0]];
+  const cw=(root&&root.querySelector(`.cw[data-k="${L[0]}"]`))||app.querySelector(`.cw[data-k="${L[0]}"]`);if(!cw)return;
+  cw.querySelectorAll('.mk').forEach(m=>m.remove());const m=document.createElement('div');m.className='mk';
+  m.style.left=(L[1]/wh[0]*100)+'%';m.style.top=(L[2]/wh[1]*100)+'%';m.style.width=(L[3]/wh[0]*100)+'%';m.style.height=(L[4]/wh[1]*100)+'%';cw.appendChild(m)}
+function secOf(c){const ch=CH[c.ci];if(c.s!=null&&ch.sum[c.s])return c.s;
+  const words=(c.q+' '+c.a).split(/[\s,.:()?"']+/).filter(w=>w.length>2);let best=0,bs=-1;
+  ch.sum.forEach((sec,i)=>{const t=sec.h+' '+sec.b.join(' ');let sc=0;words.forEach(w=>{if(t.includes(w))sc++});if(sc>bs){bs=sc;best=i}});return best}
+const XR=[];
+function xb(id,chosen){const k=XR.push({id,chosen})-1;return `<button class="btn sec block xbtn" data-x="${k}">📖 הסבר לי את החומר</button><div class="xbox" hidden></div>`}
+function explainHTML(id,chosen){const c=CARDS[id];const ch=CH[c.ci];const si=secOf(c);const sec=ch.sum[si];const T=TEACH[sec.h]||{p:[]};
+  let h=`<div class="ans"><b>התשובה הנכונה:</b> ${esc(c.a)}</div>`;
+  if(chosen!=null&&chosen!==c.a)h+=`<div class="ans me"><b>מה שבחרת:</b> ${esc(chosen)}</div>`;
+  if(c.e)h+=`<h4>למה</h4><p>${esc(c.e)}</p>`;
+  h+=`<h4>החומר: ${esc(sec.h)}</h4>`+focusHTML(T)+T.p.map(x=>`<p>${esc(x)}</p>`).join('');
+  if(T.svg&&DIAG[T.svg])h+=`<figure class="fig">${DIAG[T.svg]}</figure>`;
+  (T.tbls||[]).forEach(k=>{if(DIAG[k])h+=`<figure class="fig">${DIAG[k]}</figure>`});
+  if(T.img&&T.img!==c.img)h+=chartHTML(T.img);
+  if(T.ex)h+=`<div class="box ex"><b>דוגמה מהעבודה</b>${esc(T.ex)}</div>`;
+  if(T.mem)h+=`<div class="box mem"><b>איך לזכור</b>${esc(T.mem)}</div>`;
+  h+=`<h4>כל הפרטים למבחן</h4><ul>${sec.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
+  h+=`<button class="btn sec block askx" data-ask="${XR.length?XR.findIndex(r=>r.id===id&&r.chosen===chosen):-1}">💬 עדיין לא ברור? שאל על זה</button>`;
+  return h}
+
 
 // ---------- state ----------
 let S;
@@ -231,7 +335,7 @@ function grade(id,correctFirst,affectsSchedule){
 const dnum=s=>{const p=s.split('-').map(Number);return Math.floor(Date.UTC(p[0],p[1]-1,p[2])/86400000)};
 SCHED.forEach(x=>x.dn=dnum(x.d));
 const EXAM_DN=dnum('2026-11-29');
-const SHORT={tech:'ידע טכני',met:'מטאורולוגיה',nav:'ניווט',rad:'מכ"מ ותקשורת',law:'חוקה',maps:'מפות ודפיות',a2:'אנקס 2',a11:'אנקס 11',d4444:'Doc 4444',rbook:'ספר מכ"מ',emg:'חירומים'};
+const SHORT={tech:'ידע טכני',met:'מטאורולוגיה',nav:'ניווט',rad:'מכ"מ ותקשורת',charts:'דפיות',law:'חוקה',maps:'מפות ודפיות',a2:'אנקס 2',a11:'אנקס 11',d4444:'Doc 4444',rbook:'ספר מכ"מ',emg:'חירומים'};
 const chName=id=>SHORT[id]||id;
 function itemChs(it){return it[2]?(it[2]==='*'?CH.map(c=>c.id):it[2].split(',')):[]}
 function dayChs(day,kind){const s=[];day.it.forEach(it=>{if(!it[2]||it[2]==='*')return;if(kind==='learn'&&it[3])return;if(kind==='quiz'&&it[3]!=='q')return;itemChs(it).forEach(c=>{if(!s.includes(c))s.push(c)})});return s}
@@ -246,9 +350,12 @@ let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on
 // ---------- views ----------
 let view='home', session=null, keyHandler=null;
 function setKeys(fn){keyHandler=fn}
-document.addEventListener('keydown',e=>{if(keyHandler)keyHandler(e)});
+document.addEventListener('keydown',e=>{if(e.target&&/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;if(keyHandler)keyHandler(e)});
 function go(v,arg){view=v;setKeys(null);window.scrollTo(0,0);render(arg)}
-function render(arg){
+function render(arg){const fab=document.getElementById('chatFab');if(fab)fab.style.display=(view==='q'||view==='tables'||view==='sum')?'none':'';
+  if(view!=='pod')podStop();
+  if(view==='pod')return podView();
+  if(view==='tables')return tablesView();
   if(view==='home')return home();
   if(view==='sum')return summary(arg);
   if(view==='q')return question();
@@ -261,6 +368,100 @@ function render(arg){
   if(view==='week')return weekView(arg);
 }
 
+// ---------- podcast ----------
+const POD={q:[],i:0,playing:false,timer:null,voice:null,wake:null,rate:1,gen:0};
+function podSpeak(t){t=String(t).replace(/💡/g,'').replace(/[“”"״]/g,'').replace(/\s*→\s*/g,', ואז ').replace(/\s>\s/g,', ואז ').replace(/±/g,'פלוס מינוס ')
+  .replace(/(\d)\s?%/g,'$1 אחוז').replace(/°/g,' מעלות').replace(/\bFL\s?(\d+)/g,'פלייט לבל $1').replace(/\bNM\b/g,'מייל').replace(/\s=\s/g,' זה ')
+  .replace(/\s?\/\s?/g,' או ').replace(/[()]/g,', ').replace(/\s*\n\s*/g,'. ').replace(/\s{2,}/g,' ').replace(/\s+,/g,',').replace(/(,\s*)+/g,', ').replace(/,\s*\./g,'.').trim();return t}
+function podChunks(t){const out=[];const parts=[];podSpeak(t).split(/(?<=[.?!])\s+/).forEach(x=>{x=x.trim();if(!x)return;if(parts.length&&(parts[parts.length-1].length<70||x.length<25)&&parts[parts.length-1].length+x.length<230)parts[parts.length-1]+=' '+x;else parts.push(x)});
+  parts.forEach(x=>{
+  while(x.length>220){let k=x.lastIndexOf(',',220);if(k<80)k=x.lastIndexOf(' ',220);if(k<40)k=220;out.push(x.slice(0,k+1));x=x.slice(k+1).trim()}if(x)out.push(x)});return out}
+function podBuild(){const sel=S.pod.chs,q=[];let segs=0;
+  CH.forEach(c=>{if(!sel.includes(c.id))return;
+    c.sum.forEach((sec,si)=>{const T=TEACH[sec.h]||{p:[]};const lab=(SHORT[c.id]||c.t)+' · '+sec.h;const seg=segs++;
+      const add=(t,pause,show)=>podChunks(t).forEach((x,k,a)=>q.push({t:x,show:show||x,lab,seg,pause:k===a.length-1?(pause||300):150}));
+      add((si===0?'פרק חדש: '+c.t+'. ':'')+'הנושא: '+sec.h+'.',700);
+      T.p.forEach(x=>add(x,500));
+      if(T.ex)add('דוגמה מהעבודה. '+T.ex,500);
+      if(T.mem)add('איך לזכור. '+T.mem,700);
+      if(S.pod.det)sec.b.forEach(b=>add(b,350));
+      if(S.pod.quiz){const ids=(BYCH[c.id]||[]).filter(id=>CARDS[id].qb&&CARDS[id].s===si&&!CARDS[id].img).slice(0,30);
+        shuffle(ids.slice()).slice(0,2).forEach(id=>{const k=CARDS[id];const opts=optList(k);
+          add('שאלת חזרה. '+k.q,400);
+          add('האפשרויות: '+opts.map((o,j)=>LET[j]+'. '+o).join('. ')+'.',6000);
+          add('התשובה: '+k.a+'. '+(k.e||''),900)})}
+    })});
+  POD.q=q;POD.segN=segs}
+function podPickVoice(){const v=speechSynthesis.getVoices().filter(v=>/^(he|iw)/i.test(v.lang));POD.voice=v.find(x=>/google/i.test(x.name))||v[0]||null;return POD.voice}
+async function podWake(on){try{if(on&&'wakeLock'in navigator&&!POD.wake){POD.wake=await navigator.wakeLock.request('screen');POD.wake.addEventListener('release',()=>{POD.wake=null})}if(!on&&POD.wake){POD.wake.release();POD.wake=null}}catch(e){}}
+function podStop(){if(!window.speechSynthesis)return;POD.gen++;POD.playing=false;clearTimeout(POD.timer);speechSynthesis.cancel();podWake(false)}
+function podUI(){const it=POD.q[POD.i];const L=$('#pLbl'),T=$('#pTxt');if(!L)return;
+  L.textContent=it?it.lab:'';T.textContent=it?it.show:'סיימת את כל הקטעים.';
+  $('#pPlay').textContent=POD.playing?'⏸':'▶';
+  $('#pPos').textContent=it?`קטע ${it.seg+1} מתוך ${POD.segN}`:'';$('#pBar').style.width=(POD.q.length?POD.i/POD.q.length*100:0)+'%'}
+function podStep(){const g=POD.gen;if(!POD.playing)return;const it=POD.q[POD.i];
+  if(!it){POD.playing=false;S.pod.i=0;save();podWake(false);podUI();return}
+  S.pod.i=POD.i;save();podUI();
+  const u=new SpeechSynthesisUtterance(it.t);u.lang='he-IL';if(POD.voice)u.voice=POD.voice;u.rate=S.pod.rate||1;
+  let done=false;const fin=()=>{if(done||g!==POD.gen)return;done=true;POD.i++;POD.timer=setTimeout(podStep,it.pause/(S.pod.rate||1))};
+  u.onend=fin;u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;fin()};
+  speechSynthesis.speak(u)}
+function podPlay(){if(POD.playing){podStop();podUI();return}
+  if(!POD.q.length)podBuild();if(POD.i>=POD.q.length)POD.i=0;
+  POD.gen++;POD.playing=true;podWake(true);speechSynthesis.cancel();podStep()}
+function podSeg(d){const cur=POD.q[POD.i]?POD.q[POD.i].seg:0;let tgt=cur+d;
+  if(d<0&&POD.q[POD.i]&&POD.i>0&&POD.q[POD.i-1].seg===cur)tgt=cur;
+  tgt=Math.max(0,Math.min(POD.segN-1,tgt));const j=POD.q.findIndex(x=>x.seg===tgt);if(j<0)return;
+  const was=POD.playing;podStop();POD.i=j;if(was)podPlay();else podUI()}
+function podView(){
+  S.pod=S.pod||{chs:['a11','d4444','rbook','emg'],quiz:true,det:false,rate:1,i:0};
+  const ok=!!window.speechSynthesis;
+  app.innerHTML=`<div class="top"><button class="btn ghost" id="hm">→ בית</button></div>
+  <h1 style="margin:6px 0 4px">🎧 האזנה בנהיגה</h1>
+  <p class="muted" style="margin:0 0 10px">ההסברים מהשיעורים בקול, ואחרי כל נושא שאלת חזרה: שומעים שאלה ואפשרויות, יש כמה שניות לחשוב, ואז התשובה וההסבר.</p>
+  ${ok?'':'<div class="box ex"><b>הדפדפן לא תומך בהקראה</b>נסה לפתוח ב-Chrome.</div>'}
+  <div class="pod-now" style="border-right-color:var(--green)"><div class="lbl">הקלטה מוכנה · 4 דקות · ממשיכה גם כשהמסך כבוי</div>
+   <div style="font-weight:700;font-size:17px;margin-bottom:8px">חזרה לנסיעה: אנקס 11, 4444, ספר מכ"מ וחירומים</div>
+   <audio id="aud" src="drive.mp3" controls preload="metadata" style="width:100%"></audio>
+   <div class="pod-opts" style="justify-content:center">
+    <button class="chip" id="aB">‎-15 שנ'</button>${[1,1.25,1.5,1.75,2].map(r=>`<button class="chip ${(S.audRate||1)===r?'on':''}" data-ar="${r}">×${r}</button>`).join('')}<button class="chip" id="aF">‎+15 שנ'</button>
+   </div></div>
+  <h3 style="margin:16px 0 6px">או: הקראה של כל השיעורים בקול המכשיר</h3>
+  <div class="chips" id="pCh">${CH.map(c=>`<button class="chip ${S.pod.chs.includes(c.id)?'on':''}" data-c="${c.id}">${esc(SHORT[c.id]||c.t)}</button>`).join('')}</div>
+  <div class="pod-opts">
+   <button class="chip ${S.pod.quiz?'on':''}" id="pQ">שאלות חזרה</button>
+   <button class="chip ${S.pod.det?'on':''}" id="pD">גם רשימת הפרטים</button>
+   ${[0.85,1,1.15,1.3].map(r=>`<button class="chip ${S.pod.rate===r?'on':''}" data-r="${r}">×${r}</button>`).join('')}
+  </div>
+  <div class="pod-now"><div class="lbl" id="pLbl"></div><div class="txt" id="pTxt"></div><div class="pod-bar"><i id="pBar"></i></div><div class="muted" id="pPos" style="font-size:12.5px;margin-top:6px"></div></div>
+  <div class="pod-ctl"><button id="pNext" aria-label="נושא הבא">⏭</button><button id="pPlay">▶</button><button id="pPrev" aria-label="נושא קודם">⏮</button></div>
+  <p class="muted" id="pVoice" style="font-size:13px;text-align:center"></p>
+  <p class="muted" style="font-size:13px;text-align:center">השאר את המסך דולק (הכלי מנסה למנוע ממנו לכבות). חבר לבלוטות' של הרכב ולחץ ▶.</p>`;
+  $('#hm').onclick=()=>go('home');
+  const rebuild=()=>{podStop();S.pod.i=0;save();podBuild();POD.i=0;podUI()};
+  app.querySelectorAll('#pCh .chip').forEach(b=>b.onclick=()=>{const id=b.dataset.c;const a=S.pod.chs;const k=a.indexOf(id);if(k>=0){if(a.length>1)a.splice(k,1)}else a.push(id);b.classList.toggle('on',a.includes(id));rebuild()});
+  $('#pQ').onclick=e=>{S.pod.quiz=!S.pod.quiz;e.target.classList.toggle('on',S.pod.quiz);rebuild()};
+  $('#pD').onclick=e=>{S.pod.det=!S.pod.det;e.target.classList.toggle('on',S.pod.det);rebuild()};
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.pod.rate=+b.dataset.r;save();app.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b))});
+  const aud=$('#aud');aud.playbackRate=S.audRate||1;aud.addEventListener('loadedmetadata',()=>{aud.playbackRate=S.audRate||1;if(S.audPos&&S.audPos<aud.duration-5)aud.currentTime=S.audPos});
+  aud.addEventListener('timeupdate',()=>{S.audPos=aud.currentTime;if(Math.round(aud.currentTime)%5===0)save()});
+  aud.addEventListener('play',()=>{podStop();podUI()});
+  app.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{S.audRate=+b.dataset.ar;aud.playbackRate=S.audRate;save();app.querySelectorAll('[data-ar]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#aB').onclick=()=>{aud.currentTime=Math.max(0,aud.currentTime-15)};$('#aF').onclick=()=>{aud.currentTime=Math.min(aud.duration||0,aud.currentTime+15)};
+  $('#pPlay').onclick=()=>{aud.pause();podPlay()};$('#pNext').onclick=()=>podSeg(1);$('#pPrev').onclick=()=>podSeg(-1);
+  podBuild();POD.i=Math.min(S.pod.i||0,Math.max(0,POD.q.length-1));podUI();
+  if(ok){const sv=()=>{const v=podPickVoice();const el=$('#pVoice');if(el)el.textContent=v?'קול: '+v.name:'לא נמצא קול בעברית במכשיר. אפשר להוסיף בהגדרות: המרת טקסט לדיבור, עברית.'};sv();speechSynthesis.onvoiceschanged=sv}
+  setKeys(e=>{if(e.key===' '){e.preventDefault();podPlay()}})}
+const TBGROUPS=[['הפרדות בלי מכ"מ',['vert','longtime','longdist','deparr']],['הפרדות מכ"מ ומערבולות',['radarsep','wtcat','wakesep']],['מהירויות',['speeds','holdspd']],['חירום',['dump','commfail','sarph']],['מרחבים וטיסות ראייה',['classes','vfrcmp','heights']]];
+function tablesView(){
+  app.innerHTML=`<div class="top"><button class="btn ghost" id="hm">→ בית</button></div><h1 style="margin:6px 0 4px">📋 טבלאות לשינון</h1>
+  <div class="tbnav">${TBGROUPS.map((g,i)=>`<button class="chip" data-tg="${i}">${esc(g[0])}</button>`).join('')}</div>
+  ${TBGROUPS.map((g,i)=>`<h2 class="tbgrp" id="tg${i}">${esc(g[0])}</h2>`+g[1].filter(k=>DIAG[k]).map(k=>`<figure class="fig">${DIAG[k]}</figure>`).join('')).join('')}`;
+  $('#hm').onclick=()=>go('home');
+  app.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>document.getElementById('tg'+b.dataset.tg).scrollIntoView({behavior:'smooth'}));
+  window.scrollTo(0,0)}
+const fmtF=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function focusHTML(T,title){return T&&T.focus&&T.focus.length?`<div class="focus"><div class="fh">${title||'🎯 מה חשוב פה למבחן'}</div><ul>${T.focus.map(f=>`<li>${fmtF(f)}</li>`).join('')}</ul></div>`:''}
 function home(){
   const a=allStats(), cur=currentChapter(), nl=newLeftToday();
   const curC=CH.find(c=>c.id===cur);
@@ -283,6 +484,8 @@ function home(){
     <button class="btn sec" data-go="exam">מבחן תרגול</button>
     <button class="btn sec" data-go="weak">הכי הרבה טעויות</button>
    </div>
+   <button class="btn sec block" data-go="pod" style="margin-top:10px">🎧 האזנה בנהיגה</button>
+   <button class="btn sec block" data-go="tables" style="margin-top:8px">📋 טבלאות לשינון</button>
    <details class="method"><summary>איך השיטה עובדת? (קצר)</summary>
     <ol>
      <li><b>שליפה במקום קריאה חוזרת.</b> הכלי שואל אותך ואתה מנסה להיזכר. זה מה שמקבע זיכרון, הרבה יותר מסימון וקריאה שוב.</li>
@@ -317,7 +520,9 @@ function summary(chid){
   const c=CH.find(x=>x.id===chid);const i=CH.indexOf(c);
   let h=`<header class="top"><button class="btn ghost" data-home>→ חזרה</button><span class="pill">פרק ${i+1} · שקפים ${c.pages}</span></header>
   <div class="sumhead"><h2>${esc(c.t)}</h2></div>`;
-  c.sum.forEach(s=>{h+=`<div class="sec-block fade"><h3>${esc(s.h)}</h3><ul>${s.b.map(b=>b.startsWith('💡')?`<li class="tip">${esc(b)}</li>`:`<li>${esc(b)}</li>`).join('')}</ul></div>`});
+  c.sum.forEach(s=>{const T=TEACH[s.h]||{};const tb=[T.svg&&DIAG[T.svg]&&/<table/.test(DIAG[T.svg])?T.svg:null].concat(T.tbls||[]).filter(k=>k&&DIAG[k]);
+    const pts=`<ul>${s.b.map(b=>b.startsWith('💡')?`<li class="tip">${esc(b)}</li>`:`<li>${esc(b)}</li>`).join('')}</ul>`;
+    h+=`<div class="sec-block fade"><h3>${esc(s.h)}</h3>${focusHTML(T,'🎯 למבחן')}${tb.map(k=>`<figure class="fig">${DIAG[k]}</figure>`).join('')}${T.focus?`<details class="allp"><summary>כל הפרטים (${s.b.length})</summary>${pts}</details>`:pts}</div>`});
   h+=`<div class="sticky row"><button class="btn sec" data-les="${chid}">לשיעור המלא</button><button class="btn pri" id="tst">בדוק את עצמי ▸</button></div>`;
   app.innerHTML=h;
   app.querySelector('[data-home]').onclick=()=>go('home');
@@ -355,7 +560,7 @@ function startSession(q,mode,label){
   go('q');
 }
 function examStart(chs,n,label){
-  let pool=[];chs.forEach(c=>pool=pool.concat(BYCH[c].filter(id=>CARDS[id].w)));
+  let pool=[];chs.forEach(c=>pool=pool.concat(BYCH[c].filter(id=>CARDS[id].qb)));
   pool=shuffle(pool).slice(0,n);
   if(!pool.length){toast('בחר לפחות פרק אחד');return}
   session={q:pool,i:0,mode:'exam',label:label||'מבחן תרגול',first:{},tries:{},done:0,total:pool.length,okFirst:0,wrongIds:[],answered:false};
@@ -368,9 +573,10 @@ function question(){
   const pct=s.done/s.total*100;
   let h=`<div class="qtop"><button class="btn ghost" id="quit" style="padding:8px 4px">✕ יציאה</button><div class="prog"><i style="width:${pct}%"></i></div><div class="qcount">${s.done}/${s.total}</div></div>
   <div class="strip fade"><div class="tag"><span>${esc(chT)}</span>${isNew(id)?'<span style="color:var(--blue)">חדש</span>':''}${again?'<span class="again">שוב, עד שתצליח</span>':''}</div><div class="q">${esc(c.q)}</div></div>`;
+  if(c.img)h+=chartHTML(c.img);
   if(c.w){
-    const opts=shuffle([c.a].concat(c.w));s.opts=opts;
-    h+=`<div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${k+1}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="after"></div>
+    const opts=optList(c);s.opts=opts;
+    h+=`<div class="opts">${optsHTML(opts)}</div><div id="after"></div>
     <div class="hint">אפשר גם מקשים 1-4</div>`;
   } else {
     h+=`<div id="flash"><button class="btn pri block" id="show">נסה להיזכר, ואז הצג תשובה</button><div class="hint">רווח = הצג תשובה</div></div><div id="after"></div>`;
@@ -380,9 +586,9 @@ function question(){
   s.answered=false;
   if(c.w){
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.k));
-    setKeys(e=>{if(!s.answered&&/^[1-4]$/.test(e.key)&&+e.key<=s.opts.length)pickOpt(+e.key-1);else if(s.answered&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}});
+    setKeys(e=>{const li=LET.indexOf(e.key);if(!s.answered&&li>=0&&li<s.opts.length){pickOpt(li);return}if(!s.answered&&/^[1-4]$/.test(e.key)&&+e.key<=s.opts.length)pickOpt(+e.key-1);else if(s.answered&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}});
   } else {
-    const show=()=>{$('#flash').innerHTML=`<div class="reveal fade"><div class="muted" style="font-size:13px">תשובה</div><div class="a">${esc(c.a)}</div>${c.e?`<div class="muted" style="margin-top:6px">${esc(c.e)}</div>`:''}</div>
+    const show=()=>{$('#flash').innerHTML=`<div class="reveal fade"><div class="muted" style="font-size:13px">תשובה</div><div class="a">${esc(c.a)}</div>${c.e?`<div class="muted" style="margin-top:6px">${esc(c.e)}</div>`:''}${xb(id,null)}</div>
      <div class="row"><button class="btn sec" id="no" style="border-color:rgba(255,107,107,.5)">לא ידעתי</button><button class="btn sec" id="yes" style="border-color:rgba(63,210,154,.6)">ידעתי</button></div><div class="hint">מקשים: 1 לא ידעתי · 2 ידעתי</div>`;
      $('#no').onclick=()=>selfGrade(false);$('#yes').onclick=()=>selfGrade(true);
      setKeys(e=>{if(e.key==='1')selfGrade(false);if(e.key==='2')selfGrade(true)});};
@@ -409,9 +615,9 @@ function pickOpt(k){
   const id=s.q[s.i];const c=CARDS[id];const ok=s.opts[k]===c.a;
   app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(s.opts[j]===c.a)b.classList.add('ok');else if(j===k)b.classList.add('bad');else b.classList.add('dim')});
   record(ok);
-  $('#after').innerHTML=`<div class="fb ${ok?'ok':'bad'} fade"><b>${ok?'נכון':'לא נכון'}</b>${ok?'':`התשובה: ${esc(c.a)}`}${c.e?`<div class="why">${esc(c.e)}</div>`:''}${!ok&&s.mode!=='exam'?'<div class="why muted">הכרטיס יחזור עוד כמה שאלות.</div>':''}</div>
+  $('#after').innerHTML=`<div class="fb ${ok?'ok':'bad'} fade"><b>${ok?'נכון':'לא נכון'}</b>${ok?'':`התשובה: ${esc(c.a)}`}${c.e?`<div class="why">${esc(c.e)}</div>`:''}${!ok&&s.mode!=='exam'?'<div class="why muted">השאלה תחזור עוד כמה שאלות.</div>':''}${locHTML(id)}${xb(id,s.opts[k])}</div>
   <button class="btn pri block" id="nx">הבא ▸</button><div class="hint">Enter = הבא</div>`;
-  $('#nx').onclick=next;$('#nx').focus({preventScroll:true});
+  $('#nx').onclick=next;$('#nx').focus({preventScroll:true});markChart(app,id);
 }
 function selfGrade(ok){
   const s=session;if(s.answered)return;s.answered=true;
@@ -430,7 +636,7 @@ function endScreen(){
   <div class="muted">${s.okFirst} מתוך ${n}${s.mode!=='exam'&&s.wrongIds.length?` · ${s.wrongIds.length} כרטיסים נלמדו מחדש עד הצלחה`:''}</div>
   <div class="stats"><div class="stat"><b>${a.m}</b><span>שולטים בסה"כ</span></div><div class="stat"><b>${a.n-a.s}</b><span>עוד לא נלמדו</span></div><div class="stat"><b>${S.streak}</b><span>ימים ברצף</span></div></div>
   <button class="btn pri block" id="hm">לדף הבית</button></section>`;
-  if(s.wrongIds.length){h+=`<h3 class="sec">מה כדאי לחזק</h3><div class="card"><ul class="list">${s.wrongIds.map(id=>{const c=CARDS[id];return `<li><div class="qq">${esc(c.q)}</div><div class="aa">${esc(c.a)}</div>${c.e?`<div class="muted" style="font-size:13.5px">${esc(c.e)}</div>`:''}</li>`}).join('')}</ul></div>`}
+  if(s.wrongIds.length){h+=`<h3 class="sec">מה כדאי לחזק</h3><div class="card"><ul class="list">${s.wrongIds.map(id=>{const c=CARDS[id];return `<li><div class="qq">${esc(c.q)}</div><div class="aa">${esc(c.a)}</div>${c.e?`<div class="muted" style="font-size:13.5px">${esc(c.e)}</div>`:''}${xb(id,null)}</li>`}).join('')}</ul></div>`}
   app.innerHTML=h;$('#hm').onclick=()=>{session=null;go('home')};
 }
 let exSel=null, exN=25;
@@ -455,7 +661,7 @@ function weakList(){
   const ids=Object.keys(S.c).filter(id=>S.c[id].x>0).sort((a,b)=>(S.c[b].x-S.c[a].x)||(S.c[a].b-S.c[b].b)).slice(0,40);
   let h=`<header class="top"><button class="btn ghost" data-home>→ חזרה</button><span class="pill">הכי הרבה טעויות</span></header>`;
   if(!ids.length)h+=`<div class="card fade"><p style="margin:0">עוד אין טעויות. תתחיל לתרגל ונראה פה איפה צריך חיזוק.</p></div>`;
-  else{h+=`<button class="btn pri block" id="drill" style="margin-bottom:12px">תרגל את אלה עכשיו ▸</button><div class="card fade"><ul class="list">${ids.map(id=>{const c=CARDS[id];return `<li><div class="muted" style="font-size:12px">${esc(CH[c.ci].t)} · ${S.c[id].x} טעויות</div><div class="qq">${esc(c.q)}</div><div class="aa">${esc(c.a)}</div></li>`}).join('')}</ul></div>`}
+  else{h+=`<button class="btn pri block" id="drill" style="margin-bottom:12px">תרגל את אלה עכשיו ▸</button><div class="card fade"><ul class="list">${ids.map(id=>{const c=CARDS[id];return `<li><div class="muted" style="font-size:12px">${esc(CH[c.ci].t)} · ${S.c[id].x} טעויות</div><div class="qq">${esc(c.q)}</div><div class="aa">${esc(c.a)}</div>${c.e?`<div class="muted" style="font-size:13.5px">${esc(c.e)}</div>`:''}${xb(id,null)}</li>`}).join('')}</ul></div>`}
   app.innerHTML=h;app.querySelector('[data-home]').onclick=()=>go('home');
   const d=$('#drill');if(d)d.onclick=()=>startSession(shuffle(ids).slice(0,20),'chapter','חיזוק נקודות חלשות');
 }
@@ -564,18 +770,21 @@ function lesson(arg){
   const c=CH.find(x=>x.id===arg.ch);const n=c.sum.length;const step=arg.step;
   if(step>=n)return lessonEnd(c);
   const sec=c.sum[step];const T=TEACH[sec.h]||{p:[]};
-  const pool=(SECMAP[c.id]&&SECMAP[c.id][step]||[]).filter(id=>CARDS[id]);
-  const pick=pool.slice().sort((a,b)=>{const A=st(a),B=st(b);return ((A?A.b:-1)-(B?B.b:-1))||(Math.random()-.5)});
-  let chosen=[];const mc=pick.find(id=>CARDS[id].w);if(mc)chosen.push(mc);const other=pick.find(id=>id!==mc);if(other)chosen.push(other);
-  lesChecks={ids:chosen,done:0,arg};
+  const byKnow=a=>a.slice().sort((x,y)=>{const A=st(x),B=st(y);return ((A?A.b:-1)-(B?B.b:-1))||(Math.random()-.5)});
+  let chosen=byKnow(BYCH[c.id].filter(id=>CARDS[id].qb&&CARDS[id].s===step)).slice(0,3);
+  if(chosen.length<2){const old=byKnow((SECMAP[c.id]&&SECMAP[c.id][step]||[]).filter(id=>CARDS[id]&&CARDS[id].w));chosen=chosen.concat(old.slice(0,2-chosen.length))}
+  lesChecks={ids:chosen,done:0,arg,img:T.img||null};
   let h=`<header class="top"><button class="btn ghost" data-home>→ יציאה</button><span class="pill">${esc(chName(c.id))} · שלב ${step+1}/${n}</span></header>
   <div class="dots">${c.sum.map((s,i)=>`<i class="${i<step?'d':i===step?'c':''}"></i>`).join('')}</div>
   <article class="lesson fade"><h2>${esc(sec.h)}</h2>
+  ${focusHTML(T)}
   ${T.p.map(p=>`<p>${esc(p)}</p>`).join('')}
   ${T.svg&&DIAG[T.svg]?`<figure class="fig">${DIAG[T.svg]}</figure>`:''}
+  ${(T.tbls||[]).map(k=>DIAG[k]?`<figure class="fig">${DIAG[k]}</figure>`:'').join('')}
+  ${T.img?chartHTML(T.img):''}
   ${T.ex?`<div class="box ex"><b>דוגמה מהעבודה</b>${esc(T.ex)}</div>`:''}
   ${T.mem?`<div class="box mem"><b>איך לזכור</b>${esc(T.mem)}</div>`:''}
-  <details class="keyp"><summary>נקודות המפתח (מהשקפים)</summary><ul>${sec.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></details>
+  <details class="keyp" open><summary>כל הפרטים למבחן</summary><ul>${sec.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></details>
   </article>
   ${chosen.length?`<h3 class="sec">בדוק שהבנת</h3><div id="checks"></div>`:''}
   <div class="row" style="margin-top:14px">${step>0?`<button class="btn sec" id="prev">→ הקודם</button>`:''}<button class="btn pri" id="nextStep" ${chosen.length?'disabled':''}>${step+1<n?'לשלב הבא ▸':'סיום השיעור ▸'}</button></div>
@@ -591,19 +800,19 @@ function lesson(arg){
 function renderCheck(i){
   const box=$('#checks');if(!box)return;const id=lesChecks.ids[i];const c=CARDS[id];
   const wrap=document.createElement('div');wrap.className='strip chk fade';
-  wrap.innerHTML=`<div class="q">${esc(c.q)}</div>`;
+  wrap.innerHTML=`<div class="q">${esc(c.q)}</div>${c.img&&c.img!==lesChecks.img?chartHTML(c.img):''}`;
   box.appendChild(wrap);
-  const finish=ok=>{grade(id,ok,false);lesChecks.done++;
+  const finish=(ok,chosen)=>{grade(id,ok,false);lesChecks.done++;
     const fb=document.createElement('div');fb.className='fb '+(ok?'ok':'bad');
-    fb.innerHTML=`<b>${ok?'נכון':'לא נכון'}</b>${ok?'':'התשובה: '+esc(c.a)}${c.e?`<div class="why">${esc(c.e)}</div>`:''}${ok?'':'<div class="why muted">הכרטיס הזה יחזור אליך מחר בסשן היומי.</div>'}`;
-    wrap.appendChild(fb);
+    fb.innerHTML=`<b>${ok?'נכון':'לא נכון'}</b>${ok?'':'התשובה: '+esc(c.a)}${c.e?`<div class="why">${esc(c.e)}</div>`:''}${ok?'':'<div class="why muted">השאלה תחזור אליך מחר בסשן היומי.</div>'}${locHTML(id)}${xb(id,chosen===undefined?null:chosen)}`;
+    wrap.appendChild(fb);markChart(wrap,id);
     if(i+1<lesChecks.ids.length)renderCheck(i+1);else{const nb=$('#nextStep');nb.disabled=false;const sk=$('#skipChk');if(sk)sk.remove()}};
   if(c.w){
-    const opts=shuffle([c.a].concat(c.w));const od=document.createElement('div');od.className='opts';
-    od.innerHTML=opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${k+1}</span><span>${esc(o)}</span></button>`).join('');
+    const opts=optList(c);const od=document.createElement('div');od.className='opts';
+    od.innerHTML=optsHTML(opts);
     wrap.appendChild(od);
     od.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const ok=opts[k]===c.a;
-      od.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j]===c.a)x.classList.add('ok');else if(j===k)x.classList.add('bad');else x.classList.add('dim')});finish(ok)});
+      od.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j]===c.a)x.classList.add('ok');else if(j===k)x.classList.add('bad');else x.classList.add('dim')});finish(ok,opts[k])});
   } else {
     const r=document.createElement('div');r.innerHTML=`<button class="btn sec block">נסה להיזכר, ואז הצג תשובה</button>`;wrap.appendChild(r);
     r.firstChild.onclick=()=>{r.innerHTML=`<div class="reveal"><div class="a">${esc(c.a)}</div></div><div class="row"><button class="btn sec" data-y="0" style="border-color:rgba(255,107,107,.5)">לא ידעתי</button><button class="btn sec" data-y="1" style="border-color:rgba(63,210,154,.6)">ידעתי</button></div>`;
@@ -615,7 +824,7 @@ function lessonEnd(c){
   const nxt=CH[CH.indexOf(c)+1];
   let h=`<header class="top"><button class="btn ghost" data-home>→ חזרה</button><span class="pill">סוף השיעור</span></header>
   <section class="hero fade"><div class="lbl">סיימת שיעור</div><h2>${esc(c.t)}</h2>
-  <p class="muted" style="margin:0 0 12px">עכשיו הכי חשוב לתרגל. מחר הכרטיסים של הפרק יחזרו בסשן היומי.</p>
+  <p class="muted" style="margin:0 0 12px">עכשיו הכי חשוב לתרגל. מחר השאלות של הפרק יחזרו בסשן היומי.</p>
   <div class="row"><button class="btn pri" data-pr="${c.id}">תרגל את הפרק עכשיו ▸</button>${nxt?`<button class="btn sec" data-les="${nxt.id}">לשיעור הבא: ${esc(chName(nxt.id))}</button>`:''}</div></section>
   <h3 class="sec">דף סיכום</h3>`;
   c.sum.forEach(s=>{h+=`<div class="sec-block"><h3>${esc(s.h)}</h3><ul>${s.b.map(b=>b.startsWith('💡')?`<li class="tip">${esc(b)}</li>`:`<li>${esc(b)}</li>`).join('')}</ul>${TEACH[s.h]&&TEACH[s.h].mem?`<div class="box mem" style="margin-top:8px"><b>איך לזכור</b>${esc(TEACH[s.h].mem)}</div>`:''}</div>`});
@@ -625,6 +834,102 @@ function lessonEnd(c){
   app.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(b.dataset.les));
 }
 
+app.addEventListener('click',e=>{
+  const b=e.target.closest('.xbtn');
+  if(b){const box=b.nextElementSibling;if(box.hidden){if(!box.innerHTML){const r=XR[+b.dataset.x];box.innerHTML=explainHTML(r.id,r.chosen)}box.hidden=false;b.textContent='📖 הסתר הסבר'}else{box.hidden=true;b.textContent='📖 הסבר לי את החומר'}return}
+  const lb=e.target.closest('[data-loc]');if(lb){const c=CARDS[lb.dataset.loc];openZoom(c.loc[0],c.loc);return}
+  const z=e.target.closest('[data-zoom]');if(z){openZoom(z.dataset.zoom);return}
+  const ak=e.target.closest('[data-ask]');if(ak){const r=XR[+ak.dataset.ask];openChat(r?r:null);return}
+});
+const ZM={s:1,x:0,y:0,base:1,ptr:new Map(),pinch:null};
+const zEl=$('#zoom'),zImg=$('#zi');let prevKeys=null;
+const zMk=$('#zmk');
+function zApply(){zImg.style.transform=`translate(${ZM.x}px,${ZM.y}px) scale(${ZM.s})`;
+  if(ZM.loc){const L=ZM.loc;zMk.style.display='block';zMk.style.left=(ZM.x+L[1]*ZM.s-4)+'px';zMk.style.top=(ZM.y+L[2]*ZM.s-4)+'px';zMk.style.width=(L[3]*ZM.s+8)+'px';zMk.style.height=(L[4]*ZM.s+8)+'px'}else zMk.style.display='none'}
+function zFocus(){const L=ZM.loc;if(!L||!zImg.naturalWidth)return;const W=zEl.clientWidth,H=zEl.clientHeight;
+  const s=Math.max(ZM.base,Math.min(W*.8/L[3],(H-140)*.45/L[4],ZM.base*5));ZM.s=s;ZM.x=W/2-(L[1]+L[3]/2)*s;ZM.y=H/2-(L[2]+L[4]/2)*s;zApply()}
+function zFit(){const W=zEl.clientWidth,H=zEl.clientHeight;const iw=zImg.naturalWidth,ih=zImg.naturalHeight;if(!iw)return;ZM.base=Math.min(W/iw,(H-70)/ih);ZM.s=ZM.base;ZM.x=(W-iw*ZM.s)/2;ZM.y=(H-ih*ZM.s)/2+20;zApply()}
+function zAt(f,cx,cy){const ns=Math.min(ZM.base*8,Math.max(ZM.base*.8,ZM.s*f));const k=ns/ZM.s;ZM.x=cx-(cx-ZM.x)*k;ZM.y=cy-(cy-ZM.y)*k;ZM.s=ns;zApply()}
+function openZoom(key,loc){ZM.loc=loc||null;zImg.onload=()=>{zFit();zFocus()};zImg.src=IMG[key];zEl.classList.add('on');if(zImg.complete){zFit();zFocus()}prevKeys=keyHandler;setKeys(e=>{if(e.key==='Escape')closeZoom();if(e.key==='+'||e.key==='=')zAt(1.3,zEl.clientWidth/2,zEl.clientHeight/2);if(e.key==='-')zAt(1/1.3,zEl.clientWidth/2,zEl.clientHeight/2)})}
+function closeZoom(){zEl.classList.remove('on');setKeys(prevKeys);ZM.ptr.clear();ZM.pinch=null}
+$('#zx').onclick=closeZoom;$('#zr').onclick=zFit;
+$('#zp').onclick=()=>zAt(1.4,zEl.clientWidth/2,zEl.clientHeight/2);$('#zm').onclick=()=>zAt(1/1.4,zEl.clientWidth/2,zEl.clientHeight/2);
+zEl.addEventListener('wheel',e=>{e.preventDefault();zAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+zEl.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;if(ZM.s>ZM.base*1.5)zFit();else zAt(2.5,e.clientX,e.clientY)});
+zImg.addEventListener('pointerdown',e=>{zImg.setPointerCapture(e.pointerId);ZM.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ZM.ptr.size===2){const [a,b]=[...ZM.ptr.values()];ZM.pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+zImg.addEventListener('pointermove',e=>{if(!ZM.ptr.has(e.pointerId))return;const p=ZM.ptr.get(e.pointerId);
+  if(ZM.ptr.size===1){ZM.x+=e.clientX-p.x;ZM.y+=e.clientY-p.y;zApply()}
+  ZM.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ZM.ptr.size===2&&ZM.pinch){const [a,b]=[...ZM.ptr.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(ZM.pinch.d>0)zAt(d/ZM.pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);ZM.pinch.d=d}});
+const zUp=e=>{ZM.ptr.delete(e.pointerId);if(ZM.ptr.size<2)ZM.pinch=null};
+zImg.addEventListener('pointerup',zUp);zImg.addEventListener('pointercancel',zUp);
+window.addEventListener('resize',()=>{if(zEl.classList.contains('on'))zFit()});
+// ---------- chat ----------
+const CHAT={msgs:[],ctx:null,busy:false,ab:null};let sampleFn;let chatPrevKeys=null;
+const chLog=$('#chLog'),chIn=$('#chIn'),chEl=$('#chat');
+function allSections(){const out=[];CH.forEach(c=>c.sum.forEach((sec,i)=>{const T=TEACH[sec.h]||{p:[]};out.push({ch:c.id,chT:c.t,h:sec.h,b:sec.b,T,text:(sec.h+' '+sec.b.join(' ')+' '+T.p.join(' ')+' '+(T.ex||'')+' '+(T.mem||'')).toLowerCase()})}));return out}
+let SECS=null;
+function searchMat(q,k){SECS=SECS||allSections();
+  const toks=String(q).toLowerCase().split(/[\s,.:;()?!"'\/]+/).map(t=>t.replace(/^[הבלמשוכ](?=[\u05d0-\u05ea]{3})/,'')).filter(t=>t.length>1);
+  const STOP=['מה','זה','זו','את','של','על','עם','או','גם','לא','כן','אם','מי','איך','למה','מתי','איפה','יש','אין','הוא','היא','בין','לי','אני','מהו','מהי','כל','רק','עוד','אחד','אחת','the','is','of','what'];
+  const ts=toks.filter(t=>!STOP.includes(t));const N=SECS.length;
+  const w=ts.map(t=>{const df=SECS.filter(x=>x.text.includes(t)).length;return df?Math.log((N+1)/df):0});
+  const sc=SECS.map(x=>{let n=0;ts.forEach((t,i)=>{if(x.text.includes(t))n+=w[i];if(x.h.toLowerCase().includes(t))n+=w[i]})
+    ;return {x,n}}).filter(o=>o.n>0).sort((a,b)=>b.n-a.n);
+  return sc.slice(0,k||4).map(o=>o.x)}
+function secText(x){return `[${x.chT} > ${x.h}]\n`+x.T.p.join('\n')+(x.T.ex?'\nדוגמה: '+x.T.ex:'')+(x.T.mem?'\nלזכור: '+x.T.mem:'')+'\nנקודות: '+x.b.join(' | ')}
+const CHAT_RULES=`אתה מורה פרטי לחניך בקורס בקרת טיסה בישראל (קורס 122), בחומר העיוני של בקרה אזרחית. הוא לא הקשיב בשיעורים, אז תסביר מאפס.
+כללים:
+- לפני שאתה עונה, השתמש בכלי search_material כדי למצוא מה כתוב בחומר של הקורס. אפשר לחפש כמה פעמים, במילים שונות (עברית ואנגלית, למשל "שירות מידע" ו-ATIS).
+- תענה לפי החומר של הקורס. כשהקורס אומר משהו שונה מ-ICAO הרשמי, הקורס קובע למבחן, ותגיד את זה.
+- אם משהו לא מופיע בחומר, תגיד "זה לא מופיע בחומר של הקורס" ואז תסביר מהידע הכללי שלך, רק אם אתה בטוח שזה נכון.
+- עברית פשוטה וישירה, משפטים קצרים. בלי מקפים ארוכים. בלי Markdown: בלי כוכביות, בלי #. אפשר שורות חדשות ורשימה עם "-".
+- קצר ככל האפשר: הסבר, דוגמה מהעבודה של בקר אם עוזרת, ומה חשוב לזכור למבחן.
+- אם יש מלכודת נפוצה במבחן על הנושא, תציין אותה במשפט אחד.`;
+function chatAdd(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;chLog.appendChild(d);chLog.scrollTop=chLog.scrollHeight;return d}
+function chatIntro(){chLog.innerHTML='';
+  if(CHAT.ctx){const c=document.createElement('div');c.className='ctx';c.textContent='על השאלה: '+CHAT.ctx.q+'\nהתשובה הנכונה: '+CHAT.ctx.a+(CHAT.ctx.me&&CHAT.ctx.me!==CHAT.ctx.a?'\nמה שבחרת: '+CHAT.ctx.me:'');chLog.appendChild(c)}
+  const n=chatAdd('n',sampleFn===null?'הצ\'אט עם Claude עובד כשפותחים את הכלי מתוך Claude. כאן אני מחפש בחומר ומציג את הקטעים שמתאימים לשאלה.':'שאל כל דבר על החומר. אני עונה לפי מה שנלמד בקורס.');
+  const sg=document.createElement('div');sg.className='sugg';
+  (CHAT.ctx?['למה התשובה הזאת נכונה?','למה מה שבחרתי לא נכון?','תן לי דוגמה מהעבודה']:['מה ההבדל בין Class C ל-Class D?','איך עובדת הפרדת WT במכ"מ?','מה זה QNH ומתי מכיילים 1013?']).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{chIn.value=t;chatSend()};sg.appendChild(b)});
+  chLog.appendChild(sg)}
+async function openChat(r){
+  if(r){const c=CARDS[r.id];CHAT.ctx={q:c.q,a:c.a,me:r.chosen,e:c.e,sec:CH[c.ci].sum[secOf(c)].h};CHAT.msgs=[]}
+  chEl.classList.add('on');chatPrevKeys=keyHandler;setKeys(e=>{if(e.key==='Escape')closeChat()});
+  if(sampleFn===undefined){try{sampleFn=await Promise.race([window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),4000))])}catch(e){sampleFn=null}}
+  if(!CHAT.msgs.length)chatIntro();
+  setTimeout(()=>chIn.focus(),50)}
+function closeChat(){chEl.classList.remove('on');setKeys(chatPrevKeys);if(CHAT.ab)CHAT.ab.abort()}
+function localAnswer(q){const hits=searchMat(q,3);
+  if(!hits.length){chatAdd('n','לא מצאתי בחומר משהו שמתאים. נסה מילים אחרות, למשל המונח באנגלית.');return}
+  hits.forEach(x=>{const d=document.createElement('div');d.className='m a lsec';d.innerHTML=`<h4>${esc(x.chT)}: ${esc(x.h)}</h4>`+x.T.p.slice(0,3).map(p=>`<p style="margin:4px 0">${esc(p)}</p>`).join('')+`<ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;chLog.appendChild(d)});chLog.scrollTop=chLog.scrollHeight}
+async function chatSend(){
+  const q=chIn.value.trim();if(!q||CHAT.busy)return;chIn.value='';
+  const sg=chLog.querySelector('.sugg');if(sg)sg.remove();
+  chatAdd('u',q);
+  if(!sampleFn){localAnswer(q);return}
+  let first=CHAT.msgs.length?q:CHAT_RULES+(CHAT.ctx?`\n\nהחניך שואל על שאלת תרגול:\nשאלה: ${CHAT.ctx.q}\nתשובה נכונה: ${CHAT.ctx.a}${CHAT.ctx.me&&CHAT.ctx.me!==CHAT.ctx.a?'\nהוא בחר: '+CHAT.ctx.me:''}\nהסבר קצר שיש באפליקציה: ${CHAT.ctx.e}\nהנושא בחומר: ${CHAT.ctx.sec}`:'')+'\n\nהשאלה של החניך:\n'+q;
+  CHAT.msgs.push({role:'user',content:first});
+  const out=chatAdd('a','חושב...');CHAT.busy=true;$('#chGo').disabled=true;const used=[];
+  CHAT.ab=new AbortController();
+  try{
+    const r=await sampleFn(CHAT.msgs,{cache:false,signal:CHAT.ab.signal,modelTier:'default',
+      onText:({text})=>{out.textContent=text;chLog.scrollTop=chLog.scrollHeight},
+      tools:[{name:'search_material',description:'מחפש בחומר של הקורס (סיכומי שקפים והסברים) ומחזיר את הקטעים המתאימים ביותר. קלט: מילות חיפוש בעברית או באנגלית.',
+        inputSchema:{type:'object',properties:{query:{type:'string'}},required:['query']},
+        execute:({query})=>{const h=searchMat(query,4);h.forEach(x=>{if(!used.includes(x.h))used.push(x.h)});return h.length?h.map(secText).join('\n\n').slice(0,9000):'לא נמצא קטע מתאים. נסה מילים אחרות.'}}]});
+    out.textContent=r.text||out.textContent;CHAT.msgs.push({role:'assistant',content:r.text||''});
+    if(used.length){const s2=document.createElement('div');s2.className='src';s2.textContent='מהחומר: '+used.slice(0,4).join(' · ');out.appendChild(s2)}
+  }catch(e){CHAT.msgs.pop();
+    if(e&&e.code==='not_granted'){sampleFn=null;out.remove();chatAdd('n','אין הרשאה לשאול את Claude. מציג את הקטעים מהחומר במקום.');localAnswer(q)}
+    else if(e&&e.name==='AbortError'){out.textContent='(בוטל)'}
+    else{out.textContent=e&&e.code==='rate_limited'?'יותר מדי שאלות ברצף. חכה רגע ונסה שוב.':'משהו השתבש. נסה שוב.'}}
+  CHAT.busy=false;$('#chGo').disabled=false;CHAT.ab=null}
+$('#chatFab').onclick=()=>openChat(null);$('#chX').onclick=closeChat;
+$('#chNew').onclick=()=>{CHAT.msgs=[];CHAT.ctx=null;chatIntro()};
+$('#chGo').onclick=chatSend;
+chIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chatSend()}});
+chIn.addEventListener('input',()=>{chIn.style.height='auto';chIn.style.height=Math.min(140,chIn.scrollHeight)+'px'});
 render();
 })();
 </script>
