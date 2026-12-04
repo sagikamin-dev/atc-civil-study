@@ -452,7 +452,7 @@ function podView(){
   podBuild();POD.i=Math.min(S.pod.i||0,Math.max(0,POD.q.length-1));podUI();
   if(ok){const sv=()=>{const v=podPickVoice();const el=$('#pVoice');if(el)el.textContent=v?'קול: '+v.name:'לא נמצא קול בעברית במכשיר. אפשר להוסיף בהגדרות: המרת טקסט לדיבור, עברית.'};sv();speechSynthesis.onvoiceschanged=sv}
   setKeys(e=>{if(e.key===' '){e.preventDefault();podPlay()}})}
-const TBGROUPS=[['הפרדות בלי מכ"מ',['vert','longtime','longdist','deparr']],['הפרדות מכ"מ ומערבולות',['radarsep','wtcat','wakesep']],['מהירויות',['speeds','holdspd']],['חירום',['dump','commfail','sarph']],['מרחבים וטיסות ראייה',['classes','vfrcmp','heights']]];
+const TBGROUPS=[['הפרדות בלי מכ"מ',['vert','longtime','longdist','deparr']],['הפרדות מכ"מ ומערבולות',['radarsep','wtcat','wakesep']],['מהירויות',['speeds','holdspd']],['ETA ו-EAT',['etaeat']],['חירום',['dump','commfail','sarph']],['מרחבים וטיסות ראייה',['classes','vfrcmp','heights']]];
 function tablesView(){
   app.innerHTML=`<div class="top"><button class="btn ghost" id="hm">→ בית</button></div><h1 style="margin:6px 0 4px">📋 טבלאות לשינון</h1>
   <div class="tbnav">${TBGROUPS.map((g,i)=>`<button class="chip" data-tg="${i}">${esc(g[0])}</button>`).join('')}</div>
