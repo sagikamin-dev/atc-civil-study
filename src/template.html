@@ -460,7 +460,7 @@ function tablesView(){
   $('#hm').onclick=()=>go('home');
   app.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>document.getElementById('tg'+b.dataset.tg).scrollIntoView({behavior:'smooth'}));
   window.scrollTo(0,0)}
-const fmtF=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const fmtF=t=>esc(t).replace(/\[\[(.+?)\]\]/g,'<bdi dir="ltr">$1</bdi>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function focusHTML(T,title){return T&&T.focus&&T.focus.length?`<div class="focus"><div class="fh">${title||'🎯 מה חשוב פה למבחן'}</div><ul>${T.focus.map(f=>`<li>${fmtF(f)}</li>`).join('')}</ul></div>`:''}
 function home(){
   const a=allStats(), cur=currentChapter(), nl=newLeftToday();
