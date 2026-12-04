@@ -1589,12 +1589,13 @@ TEACH['שני סוגי מפות']={p:[
  mem:'CVFR = מה שרואים. ATS = מה שהמכשירים מראים.'};
 TEACH['גבהים מזעריים']={p:[
  'כל הגבהים המזעריים בנויים על אותו רעיון: 1,000 רגל מעל המכשול הגבוה ביותר. ההבדל הוא איפה ולמי.',
- 'MEA: הגובה המינימלי בנתיב. מבטיח גם קליטה של עזרי הניווט, ולפעמים גבוה יותר בגלל פעילות מתחת. למשל, היציאה מנתב"ג היא 5,000 בגלל טיסות של חיל האוויר.',
- 'MSA גזרתי: עיגול ברדיוס 25 מייל סביב השדה, מחולק לגזרות, ולכל גזרה גובה בטוח. משמש מטוס שמתקרב לשדה.',
- 'MSA רשת: המפה מחולקת לריבועים, ולכל ריבוע גובה בטוח. משמש מטוס שיצא מהנתיב.',
- 'MVA: הגובה המינימלי שבקר יכול לתת בווקטור. הוא מופיע רק על המסך שלך, והטייס לא מכיר אותו.'],
+ 'MEA (Minimum Enroute Altitude), גובה מזערי בנתיב: הגובה המינימלי לטיסה בנתיב. מבטיח גם קליטה של עזרי הניווט והרדיו, ולפעמים גבוה יותר בגלל פעילות מתחת. למשל, היציאה מנתב"ג היא 5,000 בגלל טיסות של חיל האוויר.',
+ 'שימו לב: יש שני MSA שונים, עם אותם ראשי תיבות. ההבדל הוא במילה האמצעית: Sector (גזרה) או Safe (בטוח).',
+ 'MSA גזרתי = Minimum Sector Altitude, גובה ביטחון גזרתי: מוגדר תמיד סביב שדה תעופה, ברדיוס 25 מייל ממרכז המסלולים (ARP) או מעזר הניווט המרכזי של השדה. מחולק לגזרות, ולכל גזרה גובה בטוח. משמש מטוס בתהליך גישה שעוד לא הגיע לנתונים של אחד הקטעים או איבד אותם.',
+ 'MSA בטוח = Minimum Safe Altitude, גובה ביטחון אזורי: המפה מחולקת לקוביות (רשת), ולכל קובייה גובה בטוח. משמש מטוס במרחב, כשהוא יוצא מהנתיב המוגדר.',
+ 'MVA (Minimum Vector Altitude), גובה וקטור מזערי: הגובה המינימלי שבקר יכול לתת למטוס בווקטור, מחוץ לנתיבים. מחולק לגזרות. מופיע רק על צג המכ"מ של הבקרה, והטייס לא מכיר אותו.'],
  ex:'אתה מכוון מטוס מעל הרי ירושלים. אסור לך לתת לו גובה מתחת ל-MVA שמופיע לך על המסך באזור הזה, גם אם הוא מבקש.',
- mem:'MEA = בנתיב. MSA = סביב השדה (25 מייל) או ברשת. MVA = רק לבקר.', svg:'msa'};
+ mem:'MEA = Enroute, בנתיב. MSA Sector = גזרות סביב השדה (25 מייל). MSA Safe = קוביות במפה, מחוץ לנתיב. MVA = Vector, רק אצל הבקר. כולם 1,000 רגל מעל המכשול.', svg:'msa', tbls:['minalt']};
 TEACH['SID ו-STAR']={p:[
  'SID הוא מסלול יציאה קבוע מהשדה עד הנתיב. ככה לא צריך להסביר לכל מטוס איך לצאת, אלא אומרים לו את השם. הוא מתוכנן כדי להפריד ממסלולים אחרים ומאזורים אסורים, לעבור מעל מכשולים, ולהפחית רעש. שיפועי הטיפוס בו מחושבים לפי מטוס "קריטי" (החלש).',
  'בדפית יש מגבלות, כמו שיפוע טיפוס מינימלי (למשל 7%) ומהירות מקסימלית 250 קשר מתחת ל-10,000.',
@@ -2932,6 +2933,18 @@ QB.law.push([i,'טיסת CVFR מחוץ ל-CTR. מתחת יש שכבת BKN ב-3,0
  [i,'באיזו כמות עננים מותר לטוס CVFR מעליהם, מחוץ ל-CTR?',['עד 4/8 (FEW או SCT)','עד 7/8 (עד BKN)','בכל כמות, אם יש קשר עין עם הקרקע','בשום כמות'],'האיסור הוא כשהעננים מכסים יותר ממחצית השמיים. עד 4/8 מותר מחוץ ל-CTR.']);
 })();
 
+// ---- minimum altitudes table (Dec 4) ----
+DIAG.minalt='<div class="tcap">ארבעת הגבהים המזעריים</div>'+tbl(['קיצור','שם מלא','בעברית','איפה','מי מכיר'],[
+ ['<b>MEA</b>','<bdi>Minimum Enroute Altitude</bdi>','גובה מזערי בנתיב','בנתיב','טייס ובקר (במפת ATS)'],
+ ['<b>MSA</b>','<bdi>Minimum <u>Sector</u> Altitude</bdi>','גובה ביטחון גזרתי','25 מייל סביב השדה, בגזרות','טייס ובקר (בדפית הגישה)'],
+ ['<b>MSA</b>','<bdi>Minimum <u>Safe</u> Altitude</bdi>','גובה ביטחון אזורי','קוביות (רשת) במפה, מחוץ לנתיב','טייס ובקר (במפה)'],
+ ['<b>MVA</b>','<bdi>Minimum Vector Altitude</bdi>','גובה וקטור מזערי','גזרות על צג המכ"מ, לווקטורים','רק הבקר']])+'<div class="tcap">כולם: 1,000 רגל מעל המכשול הגבוה ביותר.</div>';
+(function(){const i=CH.find(c=>c.id==='maps').sum.findIndex(s=>s.h==='גבהים מזעריים');if(i<0)return;
+QB.maps.push([i,'MSA שמחולק לקוביות (רשת) על המפה. מה השם המלא שלו?',['Minimum Safe Altitude','Minimum Sector Altitude','Minimum Vector Altitude','Minimum Enroute Altitude'],'הקוביות = Safe, גובה ביטחון אזורי. הגזרות סביב השדה = Sector.'],
+ [i,'MSA ברדיוס 25 מייל סביב השדה, מחולק לגזרות. מה השם המלא שלו?',['Minimum Sector Altitude','Minimum Safe Altitude','Minimum Vector Altitude','Minimum Enroute Altitude'],'גזרות = Sector, גובה ביטחון גזרתי.'],
+ [i,'מטוס יצא מהנתיב באמצע המרחב, רחוק מכל שדה. באיזה MSA ישתמש?',['Minimum Safe Altitude, לפי הקוביות במפה','Minimum Sector Altitude, לפי הגזרות','MVA','MEA של הנתיב שעזב'],'מחוץ לנתיב במרחב = הקוביות (Safe). הגזרות (Sector) הן סביב שדה.'],
+ [i,'מה מבדיל בין שני ה-MSA?',['אחד גזרתי סביב שדה (Sector), השני ברשת קוביות על המפה (Safe)','אחד ליום ואחד ללילה','אחד ל-IFR ואחד ל-CVFR','אחד 1,000 רגל מעל המכשול והשני 2,000'],'שניהם 1,000 רגל מעל המכשול. ההבדל הוא הצורה והשימוש.']);})();
+
 // "What matters for the exam" per lesson step, built from the course summaries.
 // **x** = bold. Each item is one short exam point or trap.
 const FOCUS={
@@ -2982,7 +2995,7 @@ law:[
 ],
 maps:[
  ['מפת **CVFR**: CTR, נטייה מגנטית, אזורים אסורים, נקודות דיווח חובה ורשות, MSA, נתיבים.','מפת **ATS**: MSA, נקודות דיווח, שם נתיב, מרחקים, גובה מרבי ומזערי, כיוון, VOR/DME.'],
- ['כולם **1,000 רגל** מעל המכשול: MEA, MSA, MSA, MVA.','MSA **גזרתי** = **25 מייל** סביב שדה, בגזרות. MSA **בטוח** = **קוביות** במפה, לטיסה מחוץ לנתיב.','MVA **רק בצג הבקר**. הצוות **לא מכיר** אותו.','קו **מתחת** = מינימום. קו **מעל** = מקסימום. שני קווים = **בדיוק**.'],
+ ['כולם **1,000 רגל** מעל המכשול: MEA, MSA, MSA, MVA.','שני MSA שונים: **Minimum Sector Altitude** = **גזרתי**, **25 מייל** סביב שדה, בגזרות. **Minimum Safe Altitude** = **בטוח (אזורי)**, **קוביות** במפה, לטיסה מחוץ לנתיב.','MVA **רק בצג הבקר**. הצוות **לא מכיר** אותו.','קו **מתחת** = מינימום. קו **מעל** = מקסימום. שני קווים = **בדיוק**.'],
  ['SID: הפרדה, **מכשולים**, **רעש**, המתנות ואזורים אסורים.','STAR: הפרדה, מכשולים, **תצרוכת דלק**.'],
  ['פניות **ימינה**, **Rate 1**.','לג: עד **14,000** דקה, מעל **דקה וחצי**.','**אין** בקרת מהירות במעגל המתנה.'],
  ['מדויק = אופקי **ואנכי**: ILS מלא, RNP עם VNAV. לא מדויק = **רק אופקי**: LOC, RNP LNAV, **VOR**.','DA/H = **מדויק**. MDA/H = **לא מדויק**. OCA/H = **מחליף את שניהם**. MAP = נקודה ב**לא מדויק**.','קטגוריות: 1.3 × מהירות ההזדקרות. A **<91**, B **91-120**, C **121-140**, D **141-165**, E **166+**.','גישת VOR קיימת רק ב**ראש פינה**.'],
@@ -3328,8 +3341,11 @@ const G=[
 ['MAP','Missed Approach Point','הנקודה שבה מתחילים הליכה סביב בגישה לא מדויקת.',['MAP']],
 ['DA/H','Decision Altitude / Height','גובה ההחלטה בגישה מדויקת: אם אין קשר עין, הולכים סביב.',['DA/H','DA']],
 ['MDA/H','Minimum Descent Altitude / Height','גובה ההנמכה המזערי בגישה לא מדויקת.',['MDA/H','MDA']],
-['OCA/H','Obstacle Clearance Altitude / Height','המושג החדש בדפיות שמחליף את DA ו-MDA.',['OCA/H','OCA']],
-['MSA','Minimum Sector Altitude','גובה בטוח מזערי בגזרה סביב השדה או עזר הניווט.',['MSA']],
+['OCA/H','Obstacle Clearance Altitude / Height','המושג החדש בדפיות לגובה המזערי בגישה. מחליף את גובה ההחלטה ואת גובה ההנמכה המזערי.',['OCA/H','OCA']],
+['MSA גזרתי','Minimum Sector Altitude','גובה ביטחון גזרתי: 1,000 רגל מעל המכשול, ברדיוס 25 מייל סביב השדה, מחולק לגזרות.',['MSA','גזרתי']],
+['MSA בטוח (אזורי)','Minimum Safe Altitude','גובה ביטחון אזורי: 1,000 רגל מעל המכשול, מחולק לקוביות (רשת) במפה. לטיסה מחוץ לנתיב.',['Minimum Safe','קוביות']],
+['MEA','Minimum Enroute Altitude','גובה מזערי בנתיב: 1,000 רגל מעל המכשול, ומבטיח קליטת עזרי ניווט ורדיו.',['MEA']],
+['MVA','Minimum Vector Altitude','גובה וקטור מזערי: הגובה המינימלי לווקטור. מופיע רק על צג הבקר, והטייס לא מכיר אותו.',['MVA']],
 ['המתנה','Holding','מעגל קבוע מעל נקודה שבו המטוס מחכה עד שאפשר להמשיך. סטנדרטי בפניות ימינה.',['המתנה','Holding']],
 ['ORBIT','Orbit (360)','סיבוב של 360 מעלות במקום, במקום המתנה.',['ORBIT','Orbit']],
 ['הליכה סביב','Go Around / Missed Approach','ביטול הנחיתה ועלייה חזרה, למשל כשאין קשר עין בגובה ההחלטה.',['הליכה סביב','Go around','Go Around','Missed Approach']],
@@ -3374,6 +3390,26 @@ G.forEach(g=>{const f=first[g[0]];if(!f||asked(g)||!QB[f[0]])return;
  QB[f[0]].push([f[1],`מה המשמעות של המושג "${g[0]}"?`,[g[2],...wr],`${g[0]} (${g[1]}): ${g[2]}`])});
 })();
 
+// ---- Make lesson checks never ask about something not taught yet (Dec 4) ----
+(function(){
+const strip=h=>String(h||'').replace(/<[^>]+>/g,' ');
+const ORDER=CH.map(c=>c.id);
+const stepText=(c,i)=>{const s=c.sum[i],T=TEACH[s.h]||{};return [s.h,...s.b,...(T.p||[]),T.ex||'',T.mem||'',...(T.focus||[]),T.svg&&typeof DIAG[T.svg]==='string'?strip(DIAG[T.svg]):'',...(T.tbls||[]).filter(k=>!/^gl_/.test(k)&&k!=='wxgen').map(k=>strip(DIAG[k]))].join(' \n ')};
+const TX={};ORDER.forEach(ch=>{const c=CH.find(x=>x.id===ch);TX[ch]=c.sum.map((s,i)=>stepText(c,i))});
+const before={};let acc='';ORDER.forEach(ch=>{before[ch]=acc;acc+=TX[ch].join(' ')});
+const cum=(ch,t)=>before[ch]+' '+TX[ch].slice(0,t+1).join(' ');
+const ACR=/(?<![A-Za-z0-9])[A-Z]{2,8}(?:\/[A-Z]{1,2})?(?![A-Za-z0-9])/g;
+const IGN=new Set(['OK','KT','NM','UTC','PM','AM','LLBG','LLHA','LLER','LLOV','LLSD','LLIB','LLET','LLMG','TAF','METAR','MINIMUM','FUEL','TOWER','SUGGEST','CONTACT','CLEARED','REPORT','TRAFFIC','STOP','HOLD','LAND','RADAR','SERVICE','TERMINATED','IDENTIFIED','WILCO','ROGER','AFFIRM','NEGATIVE','UNABLE','CANCEL','MAYDAY','PAN','EMERGENCY','HF','UHF']);
+function tokens(q){const t=[q[1],...(q[2]||[])].join(' ');const s=new Set();(t.match(ACR)||[]).forEach(a=>{if(!IGN.has(a)&&!/^(TX|TN)$/.test(a))s.add(a)});return [...s]}
+const taughtIn=(txt,tok)=>new RegExp('(?<![A-Za-z])'+tok.replace(/[\/]/g,'\\/')+'(?![A-Za-z])','i').test(txt);
+const UNT=[];
+Object.keys(QB).forEach(ch=>{if(!TX[ch]||ch==='charts')return;QB[ch].forEach(q=>{const tk=tokens(q);if(!tk.length)return;
+ let t=q[0];while(t<TX[ch].length&&!tk.every(k=>taughtIn(cum(ch,t),k)))t++;
+ if(t>=TX[ch].length){q.untaught=tk.filter(k=>!taughtIn(cum(ch,TX[ch].length-1),k));UNT.push([ch,q[0],q.untaught.join(','),q[1].slice(0,60)])}
+ else if(t>q[0])q[0]=t})});
+window.__UNTAUGHT=UNT;
+})();
+
 // ---- Bidi fix: isolate Latin words inside Hebrew text so mixed lines read in the right order (Dec 4) ----
 (function(){
 if(typeof document==='undefined'||!window.MutationObserver)return;
@@ -3413,7 +3449,7 @@ for(const ch in SECMAP)(SECMAP[ch]||[]).forEach((ids,si)=>ids.forEach(id=>{if(CA
 const IMGSEC={charts:[null,'c08','c21','c12','sd21']};
 for(const ch in QB){const ci=CH.findIndex(c=>c.id===ch);if(ci<0)continue;const ids=[];
   QB[ch].forEach((x,n)=>{const id='x-'+ch+'-'+n;const ans=x[4];const fx=ans!=null;const ai=fx?ans:0;const o=x[2];
-    CARDS[id]={id,ch,ci,q:x[1],a:o[ai],w:o.filter((_,j)=>j!==ai),e:x[3]||'',s:x[0],qb:1,fixed:fx?o.slice():null,img:x[5]||(IMGSEC[ch]&&IMGSEC[ch][x[0]])||null,loc:(ch==='charts'&&typeof CHLOC!=='undefined'&&CHLOC[n])||null};ids.push(id)});
+    CARDS[id]={id,ch,ci,q:x[1],a:o[ai],w:o.filter((_,j)=>j!==ai),e:x[3]||'',s:x[0],qb:1,un:!!x.untaught,fixed:fx?o.slice():null,img:x[5]||(IMGSEC[ch]&&IMGSEC[ch][x[0]])||null,loc:(ch==='charts'&&typeof CHLOC!=='undefined'&&CHLOC[n])||null};ids.push(id)});
   BYCH[ch]=ids.concat(BYCH[ch])}
 const LET='אבגדהו';
 function optList(c){return c.fixed?c.fixed.slice():shuffle([c.a].concat(c.w))}
@@ -3694,10 +3730,11 @@ function startSession(q,mode,label){
   go('q');
 }
 function examStart(chs,n,label){
-  let pool=[];chs.forEach(c=>pool=pool.concat(BYCH[c].filter(id=>CARDS[id].qb)));
-  pool=shuffle(pool).slice(0,n);
+  const per=chs.map(c=>shuffle(BYCH[c].filter(id=>CARDS[id].qb)));let pool=[];let k=0;
+  while(pool.length<n&&per.some(p=>p.length)){const p=per[k%per.length];if(p.length)pool.push(p.shift());k++}
+  pool=shuffle(pool);
   if(!pool.length){toast('בחר לפחות פרק אחד');return}
-  session={q:pool,i:0,mode:'exam',label:label||'מבחן תרגול',first:{},tries:{},done:0,total:pool.length,okFirst:0,wrongIds:[],answered:false};
+  session={q:pool,i:0,mode:'exam',label:label||'מבחן תרגול',first:{},pick:{},tries:{},done:0,total:pool.length,okFirst:0,wrongIds:[],answered:false};
   go('q');
 }
 
@@ -3748,6 +3785,7 @@ function pickOpt(k){
   const s=session;if(s.answered)return;s.answered=true;
   const id=s.q[s.i];const c=CARDS[id];const ok=s.opts[k]===c.a;
   app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(s.opts[j]===c.a)b.classList.add('ok');else if(j===k)b.classList.add('bad');else b.classList.add('dim')});
+  if(s.pick)s.pick[id]=s.opts[k];
   record(ok);
   $('#after').innerHTML=`<div class="fb ${ok?'ok':'bad'} fade"><b>${ok?'נכון':'לא נכון'}</b>${ok?'':`התשובה: ${esc(c.a)}`}${c.e?`<div class="why">${esc(c.e)}</div>`:''}${!ok&&s.mode!=='exam'?'<div class="why muted">השאלה תחזור עוד כמה שאלות.</div>':''}${locHTML(id)}${xb(id,s.opts[k])}</div>
   <button class="btn pri block" id="nx">הבא ▸</button><div class="hint">Enter = הבא</div>`;
@@ -3762,8 +3800,29 @@ function next(){
   if(s.i>=s.q.length){go('end');return}
   go('q');
 }
+function examEnd(){
+  const s=session;const ids=Object.keys(s.first);const n=ids.length;const pct=n?Math.round(s.okFirst/n*100):0;
+  const T={};ids.forEach(id=>{const c=CARDS[id];const t=T[c.ch]||(T[c.ch]={ch:c.ch,n:0,ok:0});t.n++;if(s.first[id])t.ok++});
+  const tops=Object.values(T).map(t=>Object.assign(t,{p:Math.round(t.ok/t.n*100),half:t.n<2||t.ok*2>=t.n})).sort((a,b)=>a.p-b.p);
+  const failT=tops.filter(t=>!t.half),passScore=pct>80,pass=passScore&&!failT.length;
+  const nm=ch=>esc((CH.find(c=>c.id===ch)||{}).t||ch);
+  const why=[];if(!passScore)why.push(`הציון ${pct}, וצריך מעל 80`);if(failT.length)why.push(`פחות מחצי נכון ב: ${failT.map(t=>nm(t.ch)).join(', ')}`);
+  const focus=tops.filter(t=>!t.half||t.p<80);
+  let h=`<header class="top"><div class="brand"><div class="scope"></div><div><h1>${esc(s.label)}</h1><small>תוצאות</small></div></div></header>
+  <section class="hero fade"><div class="lbl">ציון</div><div class="big">${pct}</div><div class="muted">${s.okFirst} נכונות מתוך ${n}</div>
+  <div style="margin:10px 0;padding:10px;border-radius:10px;font-weight:700;font-size:18px;background:${pass?'rgba(63,210,154,.15)':'rgba(255,107,107,.15)'};border:1px solid ${pass?'#3fd29a':'#ff6b6b'}">${pass?'✓ עברת':'✗ לא עברת'}${why.length?`<div style="font-weight:400;font-size:14px;margin-top:4px">${why.join('. ')}</div>`:''}</div>
+  <button class="btn pri block" id="hm">לדף הבית</button></section>
+  <h3 class="sec">לפי נושא</h3><div class="card"><table class="dtbl"><thead><tr><th>נושא</th><th>נכון</th><th></th></tr></thead><tbody>${tops.map(t=>`<tr><td>${nm(t.ch)}</td><td>${t.ok}/${t.n} (${t.p}%)</td><td>${t.half?(t.p>=80?'✓':t.n<2?'⚠️ שאלה אחת':'⚠️ חלש'):'✗ פחות מחצי'}</td></tr>`).join('')}</tbody></table></div>`;
+  if(focus.length)h+=`<h3 class="sec">🎯 על מה לעבוד</h3><div class="card">${focus.map(t=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line,#24384a)"><div><b>${nm(t.ch)}</b><div class="muted" style="font-size:13px">${t.ok}/${t.n} נכון${t.half?'':'. לא עובר את רף החצי'}</div></div><div class="row" style="gap:6px"><button class="btn sec" data-ol="${t.ch}" style="padding:6px 10px">לשיעור</button><button class="btn ghost" data-pr="${t.ch}" style="padding:6px 10px">תרגול</button></div></div>`).join('')}</div>`;
+  else h+=`<h3 class="sec">🎯 על מה לעבוד</h3><div class="card muted">כל הנושאים מעל 80%. מעולה.</div>`;
+  if(s.wrongIds.length)h+=`<h3 class="sec">הטעויות שלך (${s.wrongIds.length})</h3><div class="card"><ul class="list">${s.wrongIds.map(id=>{const c=CARDS[id];const sec=(CH.find(x=>x.id===c.ch)||{sum:[]}).sum[c.s];return `<li><div class="muted" style="font-size:12.5px">${nm(c.ch)}${sec?' · '+esc(sec.h):''}</div><div class="qq">${esc(c.q)}</div>${s.pick&&s.pick[id]?`<div style="color:#ff8a8a">ענית: ${esc(s.pick[id])}</div>`:''}<div class="aa" style="color:#5fe0a8">נכון: ${esc(c.a)}</div>${c.e?`<div class="muted" style="font-size:13.5px">${esc(c.e)}</div>`:''}${sec?`<button class="btn ghost block" data-ls="${c.ch}:${c.s}" style="margin-top:6px">📚 לשיעור על זה</button>`:''}${xb(id,s.pick&&s.pick[id]||null)}</li>`}).join('')}</ul></div>`;
+  app.innerHTML=h;$('#hm').onclick=()=>{session=null;go('home')};
+  app.querySelectorAll('[data-ol]').forEach(b=>b.onclick=()=>{session=null;openLesson(b.dataset.ol)});
+  app.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{session=null;startChapter(b.dataset.pr)});
+  app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const [ch,st]=b.dataset.ls.split(':');session=null;go('les',{ch,step:+st})});
+}
 function endScreen(){
-  const s=session;const n=Object.keys(s.first).length;const pct=n?Math.round(s.okFirst/n*100):0;
+  const s=session;if(s.mode==='exam')return examEnd();const n=Object.keys(s.first).length;const pct=n?Math.round(s.okFirst/n*100):0;
   const a=allStats();
   let h=`<header class="top"><div class="brand"><div class="scope"></div><div><h1>${esc(s.label)}</h1><small>סיכום</small></div></div></header>
   <section class="hero fade"><div class="lbl">${s.mode==='exam'?'ציון':'נכון בניסיון הראשון'}</div><div class="big">${pct}%</div>
@@ -3773,15 +3832,15 @@ function endScreen(){
   if(s.wrongIds.length){h+=`<h3 class="sec">מה כדאי לחזק</h3><div class="card"><ul class="list">${s.wrongIds.map(id=>{const c=CARDS[id];return `<li><div class="qq">${esc(c.q)}</div><div class="aa">${esc(c.a)}</div>${c.e?`<div class="muted" style="font-size:13.5px">${esc(c.e)}</div>`:''}${xb(id,null)}</li>`}).join('')}</ul></div>`}
   app.innerHTML=h;$('#hm').onclick=()=>{session=null;go('home')};
 }
-let exSel=null, exN=25;
+let exSel=null, exN=60;
 function examSetup(){
   if(!exSel)exSel=new Set(CH.map(c=>c.id));
   let h=`<header class="top"><button class="btn ghost" data-home>→ חזרה</button><span class="pill">מבחן תרגול</span></header>
-  <div class="card fade"><h3 style="margin:0 0 6px">מבחן מעורבב</h3><p class="muted" style="margin:0 0 8px">שאלות אמריקאיות מכל הפרקים שתבחר, בסדר אקראי. טעויות חוזרות לחזרה מחר.</p>
+  <div class="card fade"><h3 style="margin:0 0 6px">מבחן מעורבב</h3><p class="muted" style="margin:0 0 8px">שאלות אמריקאיות מכל הפרקים שתבחר, מחולקות שווה בין הנושאים. טעויות חוזרות לחזרה מחר.</p><p class="muted" style="margin:0 0 8px;font-size:13.5px">כמו במבחן האמיתי: 60 שאלות. עוברים רק אם הציון <b>מעל 80</b>, וגם <b>בכל נושא לפחות חצי</b> מהשאלות נכונות.</p>
   <div class="chips">${CH.map(c=>`<button class="chip ${exSel.has(c.id)?'on':''}" data-c="${c.id}">${esc(SHORT[c.id]||c.t)}</button>`).join('')}</div>
   <div class="row" style="margin:6px 0 12px"><button class="btn ghost" id="all" style="padding:6px 8px">בחר הכל</button><button class="btn ghost" id="none" style="padding:6px 8px">נקה</button></div>
   <div class="muted" style="font-size:13px;margin-bottom:6px">מספר שאלות</div>
-  <div class="seg">${[15,25,40].map(v=>`<button data-n="${v}" class="${exN===v?'on':''}">${v}</button>`).join('')}</div>
+  <div class="seg">${[10,30,60].map(v=>`<button data-n="${v}" class="${exN===v?'on':''}">${v}</button>`).join('')}</div>
   <button class="btn pri block" id="startEx" style="margin-top:14px">התחל מבחן ▸</button></div>`;
   app.innerHTML=h;
   app.querySelector('[data-home]').onclick=()=>go('home');
@@ -3823,7 +3882,7 @@ function courseCard(){
     const learn=dayChs(td,'learn'), quiz=dayChs(td,'quiz');const mock=td.it.some(it=>it[2]==='*');
     h+=`<div class="row">`;
     if(learn.length){const nxt=learn.find(c=>!lesDone(c))||learn[0];h+=`</div><button class="btn pri block" data-les="${nxt}">${lesDone(nxt)?'חזור על השיעור':'למד את השיעור של היום'}: ${esc(chName(nxt))} ▸</button><div class="row" style="margin-top:8px"><button class="btn sec" data-pd="${learn.join(',')}">תרגל את מה שלמדנו היום</button>`;}
-    if(mock)h+=`<button class="btn pri" data-ex="*">מבחן דמה מלא (40) ▸</button>`;
+    if(mock)h+=`<button class="btn pri" data-ex="*">מבחן דמה מלא (60) ▸</button>`;
     else if(quiz.length)h+=`<button class="btn sec" data-ex="${quiz.join(',')}">הכנה לשאלון: ${esc(quiz.map(chName).join(' + '))}</button>`;
     h+=`</div>`;
   } else {
@@ -3846,7 +3905,7 @@ function courseCard(){
 function bindCourse(){
   app.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(b.dataset.les));
   app.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>startChapters(b.dataset.pd.split(','),b.dataset.lbl||'מה שלמדנו היום'));
-  app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const v=b.dataset.ex;const chs=v==='*'?CH.map(c=>c.id):v.split(',');examStart(chs,v==='*'?40:15,v==='*'?'מבחן דמה':'הכנה לשאלון')});
+  app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const v=b.dataset.ex;const chs=v==='*'?CH.map(c=>c.id):v.split(',');examStart(chs,v==='*'?60:15,v==='*'?'מבחן דמה':'הכנה לשאלון')});
   app.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>go('week',+b.dataset.week));
   const sp=$('#setPace');if(sp)sp.onclick=()=>{const t=today();const remain=CH.reduce((n,c)=>n+BYCH[c.id].filter(isNew).length,0);S.set.newPer=Math.ceil(remain/(EXAM_DN-t));save();toast('עודכן: '+S.set.newPer+' חדשים ביום');go('home')};
 }
@@ -3861,7 +3920,7 @@ function schedView(){
       h+=`<div class="day ${st2}"><div class="dh"><b>${esc(d.n)}</b>${st2==='now'?'<span class="qtag" style="background:var(--amber);color:#1a1205">היום</span>':''}${p!==null?`<span class="muted mono" style="margin-inline-start:auto;font-size:12.5px">שולט ${p}%</span>`:''}</div>
       <ul class="tl">${d.it.map(it=>`<li><span class="mono tm">${it[0]||''}</span><span>${it[2]&&it[2]!=='*'&&!it[3]?`<button class="lnk" data-les="${it[2]}">${esc(it[1])}</button>`:esc(it[1])}${it[3]==='q'?' <span class="qtag">שאלון</span>':''}</span></li>`).join('')}</ul>
       ${chs.length?`<div class="row"><button class="btn sec" data-pd="${chs.join(',')}" data-lbl="תרגול ${esc(d.n)}">תרגל את היום הזה</button>${dayChs(d,'quiz').length&&!d.it.some(i=>i[2]==='*')?`<button class="btn sec" data-ex="${dayChs(d,'quiz').join(',')}">שאלון: ${esc(dayChs(d,'quiz').map(chName).join(' + '))}</button>`:''}</div>`:''}
-      ${d.it.some(i=>i[2]==='*')?`<div class="row"><button class="btn sec" data-ex="*">מבחן דמה מלא (40)</button></div>`:''}</div>`;
+      ${d.it.some(i=>i[2]==='*')?`<div class="row"><button class="btn sec" data-ex="*">מבחן דמה מלא (60)</button></div>`:''}</div>`;
     });
   });
   app.innerHTML=h;
@@ -3905,7 +3964,7 @@ function lesson(arg){
   if(step>=n)return lessonEnd(c);
   const sec=c.sum[step];const T=TEACH[sec.h]||{p:[]};
   const byKnow=a=>a.slice().sort((x,y)=>{const A=st(x),B=st(y);return ((A?A.b:-1)-(B?B.b:-1))||(Math.random()-.5)});
-  let chosen=byKnow(BYCH[c.id].filter(id=>CARDS[id].qb&&CARDS[id].s===step)).slice(0,3);
+  let chosen=byKnow(BYCH[c.id].filter(id=>CARDS[id].qb&&CARDS[id].s===step&&!CARDS[id].un)).slice(0,3);
   if(chosen.length<2){const old=byKnow((SECMAP[c.id]&&SECMAP[c.id][step]||[]).filter(id=>CARDS[id]&&CARDS[id].w));chosen=chosen.concat(old.slice(0,2-chosen.length))}
   lesChecks={ids:chosen,done:0,arg,img:T.img||null};
   let h=`<header class="top"><button class="btn ghost" data-home>→ יציאה</button><span class="pill">${esc(chName(c.id))} · שלב ${step+1}/${n}</span></header>

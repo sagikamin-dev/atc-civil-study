@@ -279,7 +279,7 @@ for(const ch in SECMAP)(SECMAP[ch]||[]).forEach((ids,si)=>ids.forEach(id=>{if(CA
 const IMGSEC={charts:[null,'c08','c21','c12','sd21']};
 for(const ch in QB){const ci=CH.findIndex(c=>c.id===ch);if(ci<0)continue;const ids=[];
   QB[ch].forEach((x,n)=>{const id='x-'+ch+'-'+n;const ans=x[4];const fx=ans!=null;const ai=fx?ans:0;const o=x[2];
-    CARDS[id]={id,ch,ci,q:x[1],a:o[ai],w:o.filter((_,j)=>j!==ai),e:x[3]||'',s:x[0],qb:1,fixed:fx?o.slice():null,img:x[5]||(IMGSEC[ch]&&IMGSEC[ch][x[0]])||null,loc:(ch==='charts'&&typeof CHLOC!=='undefined'&&CHLOC[n])||null};ids.push(id)});
+    CARDS[id]={id,ch,ci,q:x[1],a:o[ai],w:o.filter((_,j)=>j!==ai),e:x[3]||'',s:x[0],qb:1,un:!!x.untaught,fixed:fx?o.slice():null,img:x[5]||(IMGSEC[ch]&&IMGSEC[ch][x[0]])||null,loc:(ch==='charts'&&typeof CHLOC!=='undefined'&&CHLOC[n])||null};ids.push(id)});
   BYCH[ch]=ids.concat(BYCH[ch])}
 const LET='אבגדהו';
 function optList(c){return c.fixed?c.fixed.slice():shuffle([c.a].concat(c.w))}
@@ -560,10 +560,11 @@ function startSession(q,mode,label){
   go('q');
 }
 function examStart(chs,n,label){
-  let pool=[];chs.forEach(c=>pool=pool.concat(BYCH[c].filter(id=>CARDS[id].qb)));
-  pool=shuffle(pool).slice(0,n);
+  const per=chs.map(c=>shuffle(BYCH[c].filter(id=>CARDS[id].qb)));let pool=[];let k=0;
+  while(pool.length<n&&per.some(p=>p.length)){const p=per[k%per.length];if(p.length)pool.push(p.shift());k++}
+  pool=shuffle(pool);
   if(!pool.length){toast('בחר לפחות פרק אחד');return}
-  session={q:pool,i:0,mode:'exam',label:label||'מבחן תרגול',first:{},tries:{},done:0,total:pool.length,okFirst:0,wrongIds:[],answered:false};
+  session={q:pool,i:0,mode:'exam',label:label||'מבחן תרגול',first:{},pick:{},tries:{},done:0,total:pool.length,okFirst:0,wrongIds:[],answered:false};
   go('q');
 }
 
@@ -614,6 +615,7 @@ function pickOpt(k){
   const s=session;if(s.answered)return;s.answered=true;
   const id=s.q[s.i];const c=CARDS[id];const ok=s.opts[k]===c.a;
   app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(s.opts[j]===c.a)b.classList.add('ok');else if(j===k)b.classList.add('bad');else b.classList.add('dim')});
+  if(s.pick)s.pick[id]=s.opts[k];
   record(ok);
   $('#after').innerHTML=`<div class="fb ${ok?'ok':'bad'} fade"><b>${ok?'נכון':'לא נכון'}</b>${ok?'':`התשובה: ${esc(c.a)}`}${c.e?`<div class="why">${esc(c.e)}</div>`:''}${!ok&&s.mode!=='exam'?'<div class="why muted">השאלה תחזור עוד כמה שאלות.</div>':''}${locHTML(id)}${xb(id,s.opts[k])}</div>
   <button class="btn pri block" id="nx">הבא ▸</button><div class="hint">Enter = הבא</div>`;
@@ -628,8 +630,29 @@ function next(){
   if(s.i>=s.q.length){go('end');return}
   go('q');
 }
+function examEnd(){
+  const s=session;const ids=Object.keys(s.first);const n=ids.length;const pct=n?Math.round(s.okFirst/n*100):0;
+  const T={};ids.forEach(id=>{const c=CARDS[id];const t=T[c.ch]||(T[c.ch]={ch:c.ch,n:0,ok:0});t.n++;if(s.first[id])t.ok++});
+  const tops=Object.values(T).map(t=>Object.assign(t,{p:Math.round(t.ok/t.n*100),half:t.n<2||t.ok*2>=t.n})).sort((a,b)=>a.p-b.p);
+  const failT=tops.filter(t=>!t.half),passScore=pct>80,pass=passScore&&!failT.length;
+  const nm=ch=>esc((CH.find(c=>c.id===ch)||{}).t||ch);
+  const why=[];if(!passScore)why.push(`הציון ${pct}, וצריך מעל 80`);if(failT.length)why.push(`פחות מחצי נכון ב: ${failT.map(t=>nm(t.ch)).join(', ')}`);
+  const focus=tops.filter(t=>!t.half||t.p<80);
+  let h=`<header class="top"><div class="brand"><div class="scope"></div><div><h1>${esc(s.label)}</h1><small>תוצאות</small></div></div></header>
+  <section class="hero fade"><div class="lbl">ציון</div><div class="big">${pct}</div><div class="muted">${s.okFirst} נכונות מתוך ${n}</div>
+  <div style="margin:10px 0;padding:10px;border-radius:10px;font-weight:700;font-size:18px;background:${pass?'rgba(63,210,154,.15)':'rgba(255,107,107,.15)'};border:1px solid ${pass?'#3fd29a':'#ff6b6b'}">${pass?'✓ עברת':'✗ לא עברת'}${why.length?`<div style="font-weight:400;font-size:14px;margin-top:4px">${why.join('. ')}</div>`:''}</div>
+  <button class="btn pri block" id="hm">לדף הבית</button></section>
+  <h3 class="sec">לפי נושא</h3><div class="card"><table class="dtbl"><thead><tr><th>נושא</th><th>נכון</th><th></th></tr></thead><tbody>${tops.map(t=>`<tr><td>${nm(t.ch)}</td><td>${t.ok}/${t.n} (${t.p}%)</td><td>${t.half?(t.p>=80?'✓':t.n<2?'⚠️ שאלה אחת':'⚠️ חלש'):'✗ פחות מחצי'}</td></tr>`).join('')}</tbody></table></div>`;
+  if(focus.length)h+=`<h3 class="sec">🎯 על מה לעבוד</h3><div class="card">${focus.map(t=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line,#24384a)"><div><b>${nm(t.ch)}</b><div class="muted" style="font-size:13px">${t.ok}/${t.n} נכון${t.half?'':'. לא עובר את רף החצי'}</div></div><div class="row" style="gap:6px"><button class="btn sec" data-ol="${t.ch}" style="padding:6px 10px">לשיעור</button><button class="btn ghost" data-pr="${t.ch}" style="padding:6px 10px">תרגול</button></div></div>`).join('')}</div>`;
+  else h+=`<h3 class="sec">🎯 על מה לעבוד</h3><div class="card muted">כל הנושאים מעל 80%. מעולה.</div>`;
+  if(s.wrongIds.length)h+=`<h3 class="sec">הטעויות שלך (${s.wrongIds.length})</h3><div class="card"><ul class="list">${s.wrongIds.map(id=>{const c=CARDS[id];const sec=(CH.find(x=>x.id===c.ch)||{sum:[]}).sum[c.s];return `<li><div class="muted" style="font-size:12.5px">${nm(c.ch)}${sec?' · '+esc(sec.h):''}</div><div class="qq">${esc(c.q)}</div>${s.pick&&s.pick[id]?`<div style="color:#ff8a8a">ענית: ${esc(s.pick[id])}</div>`:''}<div class="aa" style="color:#5fe0a8">נכון: ${esc(c.a)}</div>${c.e?`<div class="muted" style="font-size:13.5px">${esc(c.e)}</div>`:''}${sec?`<button class="btn ghost block" data-ls="${c.ch}:${c.s}" style="margin-top:6px">📚 לשיעור על זה</button>`:''}${xb(id,s.pick&&s.pick[id]||null)}</li>`}).join('')}</ul></div>`;
+  app.innerHTML=h;$('#hm').onclick=()=>{session=null;go('home')};
+  app.querySelectorAll('[data-ol]').forEach(b=>b.onclick=()=>{session=null;openLesson(b.dataset.ol)});
+  app.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{session=null;startChapter(b.dataset.pr)});
+  app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const [ch,st]=b.dataset.ls.split(':');session=null;go('les',{ch,step:+st})});
+}
 function endScreen(){
-  const s=session;const n=Object.keys(s.first).length;const pct=n?Math.round(s.okFirst/n*100):0;
+  const s=session;if(s.mode==='exam')return examEnd();const n=Object.keys(s.first).length;const pct=n?Math.round(s.okFirst/n*100):0;
   const a=allStats();
   let h=`<header class="top"><div class="brand"><div class="scope"></div><div><h1>${esc(s.label)}</h1><small>סיכום</small></div></div></header>
   <section class="hero fade"><div class="lbl">${s.mode==='exam'?'ציון':'נכון בניסיון הראשון'}</div><div class="big">${pct}%</div>
@@ -639,15 +662,15 @@ function endScreen(){
   if(s.wrongIds.length){h+=`<h3 class="sec">מה כדאי לחזק</h3><div class="card"><ul class="list">${s.wrongIds.map(id=>{const c=CARDS[id];return `<li><div class="qq">${esc(c.q)}</div><div class="aa">${esc(c.a)}</div>${c.e?`<div class="muted" style="font-size:13.5px">${esc(c.e)}</div>`:''}${xb(id,null)}</li>`}).join('')}</ul></div>`}
   app.innerHTML=h;$('#hm').onclick=()=>{session=null;go('home')};
 }
-let exSel=null, exN=25;
+let exSel=null, exN=60;
 function examSetup(){
   if(!exSel)exSel=new Set(CH.map(c=>c.id));
   let h=`<header class="top"><button class="btn ghost" data-home>→ חזרה</button><span class="pill">מבחן תרגול</span></header>
-  <div class="card fade"><h3 style="margin:0 0 6px">מבחן מעורבב</h3><p class="muted" style="margin:0 0 8px">שאלות אמריקאיות מכל הפרקים שתבחר, בסדר אקראי. טעויות חוזרות לחזרה מחר.</p>
+  <div class="card fade"><h3 style="margin:0 0 6px">מבחן מעורבב</h3><p class="muted" style="margin:0 0 8px">שאלות אמריקאיות מכל הפרקים שתבחר, מחולקות שווה בין הנושאים. טעויות חוזרות לחזרה מחר.</p><p class="muted" style="margin:0 0 8px;font-size:13.5px">כמו במבחן האמיתי: 60 שאלות. עוברים רק אם הציון <b>מעל 80</b>, וגם <b>בכל נושא לפחות חצי</b> מהשאלות נכונות.</p>
   <div class="chips">${CH.map(c=>`<button class="chip ${exSel.has(c.id)?'on':''}" data-c="${c.id}">${esc(SHORT[c.id]||c.t)}</button>`).join('')}</div>
   <div class="row" style="margin:6px 0 12px"><button class="btn ghost" id="all" style="padding:6px 8px">בחר הכל</button><button class="btn ghost" id="none" style="padding:6px 8px">נקה</button></div>
   <div class="muted" style="font-size:13px;margin-bottom:6px">מספר שאלות</div>
-  <div class="seg">${[15,25,40].map(v=>`<button data-n="${v}" class="${exN===v?'on':''}">${v}</button>`).join('')}</div>
+  <div class="seg">${[10,30,60].map(v=>`<button data-n="${v}" class="${exN===v?'on':''}">${v}</button>`).join('')}</div>
   <button class="btn pri block" id="startEx" style="margin-top:14px">התחל מבחן ▸</button></div>`;
   app.innerHTML=h;
   app.querySelector('[data-home]').onclick=()=>go('home');
@@ -689,7 +712,7 @@ function courseCard(){
     const learn=dayChs(td,'learn'), quiz=dayChs(td,'quiz');const mock=td.it.some(it=>it[2]==='*');
     h+=`<div class="row">`;
     if(learn.length){const nxt=learn.find(c=>!lesDone(c))||learn[0];h+=`</div><button class="btn pri block" data-les="${nxt}">${lesDone(nxt)?'חזור על השיעור':'למד את השיעור של היום'}: ${esc(chName(nxt))} ▸</button><div class="row" style="margin-top:8px"><button class="btn sec" data-pd="${learn.join(',')}">תרגל את מה שלמדנו היום</button>`;}
-    if(mock)h+=`<button class="btn pri" data-ex="*">מבחן דמה מלא (40) ▸</button>`;
+    if(mock)h+=`<button class="btn pri" data-ex="*">מבחן דמה מלא (60) ▸</button>`;
     else if(quiz.length)h+=`<button class="btn sec" data-ex="${quiz.join(',')}">הכנה לשאלון: ${esc(quiz.map(chName).join(' + '))}</button>`;
     h+=`</div>`;
   } else {
@@ -712,7 +735,7 @@ function courseCard(){
 function bindCourse(){
   app.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(b.dataset.les));
   app.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>startChapters(b.dataset.pd.split(','),b.dataset.lbl||'מה שלמדנו היום'));
-  app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const v=b.dataset.ex;const chs=v==='*'?CH.map(c=>c.id):v.split(',');examStart(chs,v==='*'?40:15,v==='*'?'מבחן דמה':'הכנה לשאלון')});
+  app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const v=b.dataset.ex;const chs=v==='*'?CH.map(c=>c.id):v.split(',');examStart(chs,v==='*'?60:15,v==='*'?'מבחן דמה':'הכנה לשאלון')});
   app.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>go('week',+b.dataset.week));
   const sp=$('#setPace');if(sp)sp.onclick=()=>{const t=today();const remain=CH.reduce((n,c)=>n+BYCH[c.id].filter(isNew).length,0);S.set.newPer=Math.ceil(remain/(EXAM_DN-t));save();toast('עודכן: '+S.set.newPer+' חדשים ביום');go('home')};
 }
@@ -727,7 +750,7 @@ function schedView(){
       h+=`<div class="day ${st2}"><div class="dh"><b>${esc(d.n)}</b>${st2==='now'?'<span class="qtag" style="background:var(--amber);color:#1a1205">היום</span>':''}${p!==null?`<span class="muted mono" style="margin-inline-start:auto;font-size:12.5px">שולט ${p}%</span>`:''}</div>
       <ul class="tl">${d.it.map(it=>`<li><span class="mono tm">${it[0]||''}</span><span>${it[2]&&it[2]!=='*'&&!it[3]?`<button class="lnk" data-les="${it[2]}">${esc(it[1])}</button>`:esc(it[1])}${it[3]==='q'?' <span class="qtag">שאלון</span>':''}</span></li>`).join('')}</ul>
       ${chs.length?`<div class="row"><button class="btn sec" data-pd="${chs.join(',')}" data-lbl="תרגול ${esc(d.n)}">תרגל את היום הזה</button>${dayChs(d,'quiz').length&&!d.it.some(i=>i[2]==='*')?`<button class="btn sec" data-ex="${dayChs(d,'quiz').join(',')}">שאלון: ${esc(dayChs(d,'quiz').map(chName).join(' + '))}</button>`:''}</div>`:''}
-      ${d.it.some(i=>i[2]==='*')?`<div class="row"><button class="btn sec" data-ex="*">מבחן דמה מלא (40)</button></div>`:''}</div>`;
+      ${d.it.some(i=>i[2]==='*')?`<div class="row"><button class="btn sec" data-ex="*">מבחן דמה מלא (60)</button></div>`:''}</div>`;
     });
   });
   app.innerHTML=h;
@@ -771,7 +794,7 @@ function lesson(arg){
   if(step>=n)return lessonEnd(c);
   const sec=c.sum[step];const T=TEACH[sec.h]||{p:[]};
   const byKnow=a=>a.slice().sort((x,y)=>{const A=st(x),B=st(y);return ((A?A.b:-1)-(B?B.b:-1))||(Math.random()-.5)});
-  let chosen=byKnow(BYCH[c.id].filter(id=>CARDS[id].qb&&CARDS[id].s===step)).slice(0,3);
+  let chosen=byKnow(BYCH[c.id].filter(id=>CARDS[id].qb&&CARDS[id].s===step&&!CARDS[id].un)).slice(0,3);
   if(chosen.length<2){const old=byKnow((SECMAP[c.id]&&SECMAP[c.id][step]||[]).filter(id=>CARDS[id]&&CARDS[id].w));chosen=chosen.concat(old.slice(0,2-chosen.length))}
   lesChecks={ids:chosen,done:0,arg,img:T.img||null};
   let h=`<header class="top"><button class="btn ghost" data-home>→ יציאה</button><span class="pill">${esc(chName(c.id))} · שלב ${step+1}/${n}</span></header>
