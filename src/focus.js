@@ -100,7 +100,7 @@ emg:[
 ]};
 (function(){for(const ch in FOCUS){const c=CH.find(x=>x.id===ch);if(!c)continue;FOCUS[ch].forEach((f,i)=>{const s=c.sum[i];if(s&&TEACH[s.h])TEACH[s.h].focus=f})}
 // chapter order like the summaries
-const ORD=['tech','met','law','nav','rad','a2','a11','maps','d4444','rbook','emg','charts'];
+const ORD=['tech','met','nav','rad','law','maps','charts','a2','a11','d4444','rbook','emg'];
 CH.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 // extra points that only the summaries had
 const add=(ch,i,...b)=>CH.find(c=>c.id===ch).sum[i].b.push(...b);

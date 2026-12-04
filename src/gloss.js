@@ -85,19 +85,25 @@ G.forEach(g=>{g.r=g[3].map(k=>lat(k)?rx(k):k)});
 const has=(txt,g)=>g.r.some(r=>typeof r==='string'?txt.includes(r):r.test(txt));
 const row=g=>`<tr><td><b>${g[0]}</b>${g[1]&&g[1]!==g[0]?`<div style="font-size:12px;color:#8aa"><bdi>${g[1]}</bdi></div>`:''}</td><td>${g[2]}</td></tr>`;
 const box=list=>`<div class="tcap">📘 מושגים בשלב הזה</div><table class="dtbl"><thead><tr><th>מושג</th><th>מה זה</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table>`;
-const ORD=['tech','met','law','nav','rad','a2','a11','maps','d4444','rbook','emg'];
+const ORD=CH.map(c=>c.id).filter(id=>id!=='charts');
+const stepTxt=(c,i)=>{const s=c.sum[i],T=TEACH[s.h]||{};return [...s.b,...(T.p||[]),T.ex||'',T.mem||''].join(' ')};
+const cnt=(txt,g)=>g.r.reduce((n,r)=>n+(typeof r==='string'?txt.split(r).length-1:(txt.match(new RegExp(r.source,'gi'))||[]).length),0);
+const defn=(txt,g)=>g[3].some(k=>new RegExp('(^|[\\s(\'"])'+k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'(\\s*\\([^)]*\\))?\\s*[:=]',lat(k)?'i':'').test(txt));
 const first={};
-ORD.forEach(ch=>{const c=CH.find(x=>x.id===ch);if(!c)return;c.sum.forEach((s,i)=>{const T=TEACH[s.h];if(!T)return;
- const txt=[...s.b,...(T.p||[]),T.ex||'',T.mem||''].join(' ');const list=G.filter(g=>has(txt,g));if(!list.length)return;
- const k=`gl_${ch}_${i}`;DIAG[k]=box(list);T.tbls=(T.tbls||[]).concat([k]);
- list.forEach(g=>{if(!first[g[0]])first[g[0]]=[ch,i]})})});
-{const un=G.filter(g=>!first[g[0]]);if(un.length){const c=CH.find(x=>x.id==='rbook'),T=TEACH[c.sum[0].h],k='gl_rbook_0';const cur=G.filter(g=>first[g[0]]&&first[g[0]][0]==='rbook'&&first[g[0]][1]===0);DIAG[k]=box(cur.concat(un));if(!(T.tbls||[]).includes(k))T.tbls=(T.tbls||[]).concat([k]);un.forEach(g=>first[g[0]]=['rbook',0])}}
+G.forEach(g=>{let best=null;ORD.forEach((ch,ci)=>{const c=CH.find(x=>x.id===ch);c.sum.forEach((s,i)=>{const T=TEACH[s.h];if(!T)return;const txt=s.h+' '+stepTxt(c,i);const n=cnt(txt,g);if(!n)return;
+  const head=g[3].some(k=>lat(k)?new RegExp('(?<![A-Za-z])'+k+'(?![A-Za-z])','i').test(s.h):s.h.includes(k));
+  const d=head||defn(txt,g);if(!best||(d&&!best.d))best={d,ch,i}})});
+ if(best)first[g[0]]=[best.ch,best.i]});
+const at={};G.forEach(g=>{const f=first[g[0]];if(!f)return;const k=f.join('_');(at[k]=at[k]||[]).push(g)});
+Object.keys(at).forEach(k=>{const [ch,i]=[k.slice(0,k.lastIndexOf('_')),+k.slice(k.lastIndexOf('_')+1)];const c=CH.find(x=>x.id===ch),T=TEACH[c.sum[i].h];const key='gl_'+k;DIAG[key]=box(at[k]);T.tbls=(T.tbls||[]).concat([key])});
+{const un=G.filter(g=>!first[g[0]]);if(un.length){const c=CH.find(x=>x.id==='rbook'),T=TEACH[c.sum[0].h],k='gl_rbook_0';DIAG[k]=box((at['rbook_0']||[]).concat(un));if(!(T.tbls||[]).includes(k))T.tbls=(T.tbls||[]).concat([k]);un.forEach(g=>first[g[0]]=['rbook',0])}}
+window.GLOSSAT=[];G.forEach(g=>{const f=first[g[0]];if(f)g[3].filter(lat).forEach(k=>window.GLOSSAT.push([k,f[0],f[1]]))});
 DIAG.glossary='<div class="tcap">מילון מושגים</div><table class="dtbl"><thead><tr><th>מושג</th><th>מה זה</th></tr></thead><tbody>'+G.slice().sort((a,b)=>a[0].localeCompare(b[0],'he')).map(row).join('')+'</tbody></table>';
 // term questions (only for terms not already asked "what is")
 const asked=g=>Object.values(QB).some(qs=>qs.some(q=>/מה זה|מה המשמעות|פירושו|מה הכוונה/.test(q[1])&&has(q[1],g)));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 G.forEach(g=>{const f=first[g[0]];if(!f||asked(g)||!QB[f[0]])return;
- const pool=G.filter(o=>o!==g&&o[2]!==g[2]);const same=pool.filter(o=>first[o[0]]&&first[o[0]][0]===f[0]);
+ const pool=G.filter(o=>o!==g&&o[2]!==g[2]);const pos=x=>ORD.indexOf(x[0])*100+x[1];const same=pool.filter(o=>first[o[0]]&&first[o[0]][0]===f[0]&&pos(first[o[0]])<=pos(f));
  const wr=shuf(same.length>=3?same:pool).slice(0,3).map(o=>o[2]);
  QB[f[0]].push([f[1],`מה המשמעות של המושג "${g[0]}"?`,[g[2],...wr],`${g[0]} (${g[1]}): ${g[2]}`])});
 })();
