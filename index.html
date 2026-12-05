@@ -3497,6 +3497,44 @@ Object.keys(W).forEach(h=>{const k='where_'+h.replace(/[^א-תA-Za-z0-9]/g,'').s
 if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest('[data-zl]');if(!b||typeof window.openZoom!=='function')return;const a=b.dataset.zl.split(',');window.openZoom(a[0],[a[0],+a[1],+a[2],+a[3],+a[4]])});
 })();
 
+// ---- Visual approach: full explanation + animated comparison (Dec 5) ----
+(function(){
+const H='גישות ומערבולות',T=TEACH[H];if(!T)return;
+const c=CH.find(x=>x.id==='d4444'),i=c.sum.findIndex(s=>s.h===H);
+// teaching text: replace the short VA lines with a full explanation
+T.p=T.p.filter(p=>!p.startsWith('גישת ראייה (Visual Approach)')&&!p.startsWith('הבקר מפריד עד שהטייס אומר'));
+T.p.splice(1,0,
+ 'גישת ראייה (Visual Approach, VA) היא דרך של מטוס IFR לסיים את הגישה בעיניים, במקום לטוס את כל הנוהל של גישת המכשירים. המטוס נשאר טיסת IFR לכל דבר, זו לא טיסת CVFR. רק בשלב הסופי הטייס מנווט לפי מבט החוצה.',
+ 'איפה הקיצור: גישת מכשירים מלאה מחייבת לטוס את כל הנוהל: ל-IAF, לפעמים החוצה ופניית נוהל, ואז סופית ארוכה של 7 מייל ויותר. בגישת ראייה הטייס רואה את המסלול, אז הוא יכול לפנות ישר לכיוונו ולהצטרף לסופית קצרה. חוסכים מיילים, זמן ודלק, ובשדה עמוס אפשר להכניס יותר מטוסים.',
+ 'מי יוזם: הטייס יכול לבקש, או הבקר יכול להציע. אם הבקר מציע, הטייס חייב להסכים. הבקר צריך להיזהר להציע אם יש סיבה לחשוב שהצוות לא מכיר את השדה והשטח סביבו, ולהתחשב במזג האוויר ובתנועה.',
+ 'מתי זה אפשרי: כשבסיס העננים המדווח בגובה תחילת הגישה או מעליו, או כשהטייס מדווח, בכל שלב של הגישה, שמזג האוויר מאפשר לו להשלים גישת ראייה ונחיתה. כלומר אפשר לבקש גם באמצע גישה ישירה, גם באמצע וקטורים, לא רק בגישה מלאה. בהכוונת מכ"מ, הווקטורים נגמרים כשהמטוס מיוצב על הסופית, או כשהטייס מדווח שהוא מסוגל להשלים גישת ראייה.',
+ 'לא צריך מטוס לפניו כדי לבקש גישת ראייה. מטוס לבד יכול לקבל גישת ראייה. המטוס שלפניו רלוונטי רק לשאלה מי מפריד: הבקר שומר הפרדה בין המטוס בגישת ראייה לכל מטוס נוחת וממריא אחר, עד שהטייס מדווח שהוא רואה את המטוס שלפניו. מאותו רגע הטייס שומר מרחק בעצמו: "Cleared visual approach runway 26, maintain own separation from preceding B737". אם המטוס שלפניו כבד יותר, הבקר מוסיף "Caution wake turbulence".',
+ 'בלי גישת ראייה: גם אם הטייס רואה את המסלול באמצע גישת מכשירים, הוא ממשיך את כל הנוהל עד הסוף. הוא לא מקצר על דעת עצמו.');
+c.sum[i].b.push('גישת ראייה: לא צריך מטוס לפניו. אפשר לבקש בכל שלב של הגישה, גם בגישה ישירה או בווקטורים. הקיצור: במקום כל הנוהל, פונים ישר לסופית קצרה.');
+(T.focus=T.focus||[]).push('גישת ראייה = **עדיין IFR**. **לא צריך מטוס לפניו**. אפשר לבקש **בכל שלב** של הגישה.','הבקר מפריד **עד שהטייס רואה את המטוס שלפניו**, ואז הטייס שומר מרחק בעצמו.');
+// animated comparison
+DIAG.visapp=`<div class="tcap">המחשה: אותו מטוס, אותה נקודת התחלה. אפור = גישת מכשירים מלאה. ירוק = גישת ראייה</div>
+<svg class="dg" viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" style="max-width:520px">
+<rect x="0" y="0" width="360" height="230" fill="none"/>
+<rect x="286" y="140" width="56" height="9" rx="2" fill="#9aa8b5"/><text x="314" y="165" text-anchor="middle" font-size="10" fill="#cfe">מסלול</text>
+<path id="vaI" d="M40,40 L130,40 A20,20 0 0 1 130,80 L60,80 A30,30 0 0 0 60,140 L286,144" fill="none" stroke="#8a99a8" stroke-width="2.5" stroke-dasharray="6 4"/>
+<path id="vaV" d="M40,40 C150,40 205,90 230,130 Q245,144 286,144" fill="none" stroke="#3fd29a" stroke-width="3"/>
+<circle cx="40" cy="40" r="4" fill="#ffb43c"/><text x="40" y="28" text-anchor="middle" font-size="10" fill="#ffb43c">IAF</text>
+<text x="96" y="72" font-size="9.5" fill="#8a99a8">החוצה ופניית נוהל</text>
+<text x="120" y="160" font-size="9.5" fill="#8a99a8">סופית ארוכה (7 מייל ויותר)</text>
+<text x="196" y="96" font-size="9.5" fill="#3fd29a">ישר לסופית קצרה</text>
+<g><polygon points="-9,-5 9,0 -9,5" style="fill:#ffffff;stroke:#0f1a24;stroke-width:1"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#vaI"/></animateMotion></polygon></g>
+<g><polygon points="-9,-5 9,0 -9,5" style="fill:#3fd29a;stroke:#0f1a24;stroke-width:1"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.38;1" calcMode="linear"><mpath href="#vaV"/></animateMotion></polygon></g>
+<text x="180" y="205" text-anchor="middle" font-size="10.5" fill="#cfe">הירוק נוחת הרבה קודם: פחות מיילים, פחות זמן, פחות דלק</text>
+</svg>`;
+T.tbls=['visapp'].concat(T.tbls||[]);
+QB.d4444.push(
+ [i,'מטוס IFR לבד בשטח, אין שום מטוס לפניו. האם הוא יכול לבקש גישת ראייה?',['כן, לא צריך מטוס לפניו','לא, צריך מטוס לפניו שאחריו הוא עוקב','רק אם הוא בגישה מלאה','רק בלילה'],'המטוס שלפניו רלוונטי רק להפרדה. מטוס לבד יכול לקבל גישת ראייה.'],
+ [i,'מטוס בגישה ישירה (Straight-in) רואה את המסלול. האם הוא יכול לבקש גישת ראייה?',['כן, בכל שלב של הגישה','לא, רק בגישה מלאה','לא, רק בווקטורים','רק לפני ה-IAF'],'הטייס יכול לדווח בכל שלב של הגישה שמזג האוויר מאפשר גישת ראייה.'],
+ [i,'מה בעצם חוסכת גישת ראייה?',['את המשך הנוהל: במקום לטוס את כל הגישה, פונים ישר לסופית קצרה','את הקשר עם הבקר','את ההפרדה מהמטוס שלפניו','את הצורך במרשה נחיתה'],'קיצור הדרך: פחות מיילים, זמן ודלק. המטוס נשאר IFR ועדיין צריך מרשה נחיתה.'],
+ [i,'הבקר הציע לטייס גישת ראייה. מה צריך כדי שזה יקרה?',['הסכמת הטייס','שום דבר, הבקר מחליט','אישור של המגדל בלבד','שהטייס יבטל IFR'],'ביוזמת הבקר, חייבים את הסכמת הצוות.']);
+})();
+
 // ---- Spell out acronyms in lesson text: on first use, and again as a reminder after a long gap (Dec 4) ----
 (function(){
 const EXP={
