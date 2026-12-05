@@ -182,5 +182,5 @@ window.WHERE08=W;
 Object.keys(W).forEach(h=>{const k='where_'+h.replace(/[^א-תA-Za-z0-9]/g,'').slice(0,20);
  DIAG[k]='<div class="tcap">📍 איפה זה בדפית (ILS RWY 08)</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+W[h].map(([t,l])=>`<button class="chip" data-zl="${l.join(',')}">📍 ${t}</button>`).join('')+'</div>';
  const T=TEACH[h];if(T)T.tbls=[k].concat(T.tbls||[])});
-if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest('[data-zl]');if(!b||typeof openZoom!=='function')return;const a=b.dataset.zl.split(',');openZoom(a[0],[a[0],+a[1],+a[2],+a[3],+a[4]])});
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest('[data-zl]');if(!b||typeof window.openZoom!=='function')return;const a=b.dataset.zl.split(',');window.openZoom(a[0],[a[0],+a[1],+a[2],+a[3],+a[4]])});
 })();

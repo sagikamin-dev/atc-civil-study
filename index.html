@@ -3474,7 +3474,7 @@ window.WHERE08=W;
 Object.keys(W).forEach(h=>{const k='where_'+h.replace(/[^א-תA-Za-z0-9]/g,'').slice(0,20);
  DIAG[k]='<div class="tcap">📍 איפה זה בדפית (ILS RWY 08)</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+W[h].map(([t,l])=>`<button class="chip" data-zl="${l.join(',')}">📍 ${t}</button>`).join('')+'</div>';
  const T=TEACH[h];if(T)T.tbls=[k].concat(T.tbls||[])});
-if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest('[data-zl]');if(!b||typeof openZoom!=='function')return;const a=b.dataset.zl.split(',');openZoom(a[0],[a[0],+a[1],+a[2],+a[3],+a[4]])});
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest('[data-zl]');if(!b||typeof window.openZoom!=='function')return;const a=b.dataset.zl.split(',');window.openZoom(a[0],[a[0],+a[1],+a[2],+a[3],+a[4]])});
 })();
 
 // ---- Spell out acronyms in lesson text: on first use, and again as a reminder after a long gap (Dec 4) ----
@@ -4287,6 +4287,7 @@ function zFocus(){const L=ZM.loc;if(!L||!zImg.naturalWidth)return;const W=zEl.cl
 function zFit(){const W=zEl.clientWidth,H=zEl.clientHeight;const iw=zImg.naturalWidth,ih=zImg.naturalHeight;if(!iw)return;ZM.base=Math.min(W/iw,(H-70)/ih);ZM.s=ZM.base;ZM.x=(W-iw*ZM.s)/2;ZM.y=(H-ih*ZM.s)/2+20;zApply()}
 function zAt(f,cx,cy){const ns=Math.min(ZM.base*8,Math.max(ZM.base*.8,ZM.s*f));const k=ns/ZM.s;ZM.x=cx-(cx-ZM.x)*k;ZM.y=cy-(cy-ZM.y)*k;ZM.s=ns;zApply()}
 function openZoom(key,loc){ZM.loc=loc||null;zImg.onload=()=>{zFit();zFocus()};zImg.src=IMG[key];zEl.classList.add('on');if(zImg.complete){zFit();zFocus()}prevKeys=keyHandler;setKeys(e=>{if(e.key==='Escape')closeZoom();if(e.key==='+'||e.key==='=')zAt(1.3,zEl.clientWidth/2,zEl.clientHeight/2);if(e.key==='-')zAt(1/1.3,zEl.clientWidth/2,zEl.clientHeight/2)})}
+window.openZoom=openZoom;
 function closeZoom(){zEl.classList.remove('on');setKeys(prevKeys);ZM.ptr.clear();ZM.pinch=null}
 $('#zx').onclick=closeZoom;$('#zr').onclick=zFit;
 $('#zp').onclick=()=>zAt(1.4,zEl.clientWidth/2,zEl.clientHeight/2);$('#zm').onclick=()=>zAt(1/1.4,zEl.clientWidth/2,zEl.clientHeight/2);
