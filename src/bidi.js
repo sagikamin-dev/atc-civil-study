@@ -2,7 +2,7 @@
 (function(){
 if(typeof document==='undefined'||!window.MutationObserver)return;
 const HEB=/[֐-׿]/,LAT=/[A-Za-z]/;
-const T0='[A-Za-z0-9](?:[A-Za-z0-9\\/+\\-]|[:.,](?=[A-Za-z0-9]))*';const RX=new RegExp('(?<![A-Za-z0-9])[A-Za-z](?:[A-Za-z0-9\\/+\\-]|[:.,](?=[A-Za-z0-9]))*(?: (?=[A-Za-z0-9])'+T0+')*','g');
+const T0='[A-Za-z0-9](?:[A-Za-z0-9\\/+\\-]|[:.,\'](?=[A-Za-z0-9]))*';const RX=new RegExp('(?<![A-Za-z0-9])[A-Za-z](?:[A-Za-z0-9\\/+\\-]|[:.,\'](?=[A-Za-z0-9]))*(?:,? (?=[A-Za-z0-9])'+T0+')*','g');
 const SKIP='bdi,[dir="ltr"],svg,script,style,textarea,input,select,code,pre,.wxr';
 function fixNode(t){const s=t.nodeValue;if(!s||!HEB.test(s)||!LAT.test(s))return;const p=t.parentElement;if(!p||p.closest(SKIP))return;
  RX.lastIndex=0;let m,last=0;const f=document.createDocumentFragment();let n=0;
