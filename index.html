@@ -4207,7 +4207,7 @@ let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on
 let view='home', session=null, keyHandler=null;
 function setKeys(fn){keyHandler=fn}
 document.addEventListener('keydown',e=>{if(e.target&&/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;if(keyHandler)keyHandler(e)});
-function go(v,arg){view=v;setKeys(null);window.scrollTo(0,0);render(arg)}
+function go(v,arg){if(v!=='q'&&v!=='oral'&&typeof voStop==='function'&&(VO.rec||speechSynthesis.speaking)){voStop();voHide()}view=v;setKeys(null);window.scrollTo(0,0);render(arg)}
 window.goLes=(ch,st)=>{session=null;go('les',{ch,step:st})};
 function render(arg){const fab=document.getElementById('chatFab');if(fab)fab.style.display=(view==='q'||view==='tables'||view==='sum')?'none':'';
   if(view!=='pod')podStop();
@@ -4312,13 +4312,84 @@ function podView(){
   setKeys(e=>{if(e.key===' '){e.preventDefault();podPlay()}})}
 const TBGROUPS=[['הפרדות בלי מכ"מ',['vert','longtime','longdist','deparr']],['הפרדות מכ"מ ומערבולות',['radarsep','wtcat','wakesep']],['מהירויות',['speeds','holdspd']],['מילון מושגים',['glossary']],['ETA ו-EAT',['etaeat']],['חירום',['dump','commfail','sarph']],['מרחבים וטיסות ראייה',['classes','vfrcmp','heights']]];
 
+
+// ---------- voice mode (Chrome speechSynthesis + SpeechRecognition) ----------
+const VO={tok:0,rec:null,voice:null};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function voPick(){const vs=speechSynthesis.getVoices();VO.voice=vs.find(v=>/^he|^iw/i.test(v.lang)&&/google/i.test(v.name))||vs.find(v=>/^he|^iw/i.test(v.lang))||null}
+if(window.speechSynthesis){voPick();speechSynthesis.onvoiceschanged=voPick}
+const voClean=t=>String(t).replace(/\*\*|\[\[|\]\]/g,'').replace(/[“”]/g,'"').replace(/ - /g,', ').replace(/([?!.:])\s*\./g,'$1');
+function voStop(){VO.tok++;try{speechSynthesis.cancel()}catch(e){}try{VO.rec&&VO.rec.abort()}catch(e){}VO.rec=null}
+function say(t,tok){return new Promise(r=>{if(tok!==VO.tok||!window.speechSynthesis)return r();const u=new SpeechSynthesisUtterance(voClean(t));u.lang='he-IL';if(VO.voice)u.voice=VO.voice;u.rate=1.05;
+  const k=setInterval(()=>{if(tok!==VO.tok){clearInterval(k);speechSynthesis.cancel();r()}},200);
+  u.onend=u.onerror=()=>{clearInterval(k);r()};speechSynthesis.speak(u)})}
+// long=true: keeps listening until ~3s of silence after speech, or "סיימתי"
+function hear(tok,long,onLive){return new Promise(res=>{if(!SR||tok!==VO.tok)return res(null);
+  const r=new SR();VO.rec=r;r.lang='he-IL';r.continuous=!!long;r.interimResults=true;r.maxAlternatives=3;
+  let fin='',alts=[],last=Date.now(),heard=false,done=false;
+  const end=v=>{if(done)return;done=true;clearInterval(k);try{r.stop()}catch(e){}VO.rec=null;res(v)};
+  r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){fin+=' '+x[0].transcript;alts=[...x].map(a=>a.transcript)}else it+=x[0].transcript}
+    heard=true;last=Date.now();onLive&&onLive((fin+' '+it).trim());
+    if(!long&&fin)end({text:fin.trim(),alts});if(long&&/סיימתי/.test(fin))end({text:fin.replace(/סיימתי/g,'').trim(),alts})};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('אין גישה למיקרופון. אשר מיקרופון, או פתח את הכלי בכרום');end({err:'mic'})}};
+  r.onend=()=>{if(done)return;if(long&&tok===VO.tok&&Date.now()-last<30000){try{r.start()}catch(e){end({text:fin.trim(),alts})}}else end(fin?{text:fin.trim(),alts}:null)};
+  const k=setInterval(()=>{if(tok!==VO.tok)return end(null);if(long&&heard&&Date.now()-last>3200)end({text:fin.trim(),alts})},300);
+  try{r.start()}catch(e){end(null)}})}
+const voCmd=t=>/^(עצור|הפסק|תפסיק|סטופ)/.test(t)?'stop':/^(חזור|שוב|תחזור|עוד פעם)/.test(t)?'rep':/^(דלג|תדלג|הבא)$/.test(t)?'skip':null;
+function voOpt(alts,opts){
+  const W=[['אחת','אחד','1','ראשונה','ראשון','אלף','א'],['שתיים','שניים','שתים','2','שנייה','שני','בית','ב'],['שלוש','שלושה','3','שלישית','שלישי','גימל','ג'],['ארבע','ארבעה','4','רביעית','רביעי','דלת','ד']];
+  for(const a of alts){const t=a.trim().replace(/^(תשובה|אפשרות|מספר)\s*/,'').replace(/[.,!?]/g,'');const w=t.split(/\s+/);
+    for(let i=0;i<opts.length;i++)if(W[i].includes(w[0])||W[i].includes(t))return i}
+  const tok=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(x=>x.length>1);
+  const said=new Set(tok(alts.join(' ')));let best=-1,bs=0;
+  opts.forEach((o,i)=>{const ow=tok(o);if(!ow.length)return;const sc=ow.filter(x=>said.has(x)).length/ow.length;if(sc>bs){bs=sc;best=i}});
+  return bs>=0.5?best:-1}
+function voBar(txt){let b=document.getElementById('voBar');if(!b){b=document.createElement('div');b.id='voBar';b.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:70;background:#14283a;border-top:2px solid var(--amber);padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center';document.body.appendChild(b)}
+  b.innerHTML=`<span style="flex:1">🎙️ ${esc(txt)}</span><button class="btn ghost" id="voOff" style="padding:4px 8px">כבה דיבור</button>`;
+  $('#voOff').onclick=()=>{voStop();if(session)session.voice=false;oralVoice=false;voHide()}}
+function voHide(){const b=document.getElementById('voBar');if(b)b.remove()}
+async function voExam(){const s=session;if(!s||!s.voice)return;voStop();const tok=VO.tok;const id=s.q[s.i];const c=CARDS[id];
+  const opts=s.opts;let txt=`שאלה ${s.done+1}. ${c.q}. `+opts.map((o,i)=>`${['אחת','שתיים','שלוש','ארבע'][i]}: ${o}.`).join(' ');
+  for(let tries=0;tries<4&&tok===VO.tok;tries++){
+    voBar('מקריא...');await say(tries?'תגיד את המספר של התשובה, אחת עד '+['','','שתיים','שלוש','ארבע'][opts.length]:txt,tok);if(tok!==VO.tok)return;
+    voBar('מקשיב... תגיד מספר. "חזור" = הקראה שוב');const r=await hear(tok,false,t=>voBar('שמעתי: '+t));
+    if(tok!==VO.tok||!r)continue;if(r.err){voHide();return}
+    const cmd=voCmd(r.text);if(cmd==='stop'){voStop();s.voice=false;voHide();return}if(cmd==='rep'){tries=-1;continue}
+    const k=voOpt(r.alts.length?r.alts:[r.text],opts);if(k<0){await say('לא הבנתי.',tok);continue}
+    pickOpt(k);const ok=opts[k]===c.a;voBar(ok?'נכון':'לא נכון');
+    await say(ok?'נכון.':`לא נכון. התשובה הנכונה: ${c.a}. ${c.e||''}`,tok);
+    if(tok===VO.tok&&session===s){await new Promise(z=>setTimeout(z,400));if(tok===VO.tok)next()}return}}
+async function getSample(){if(sampleFn===undefined){try{sampleFn=await Promise.race([window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),4000))])}catch(e){sampleFn=null}}return sampleFn}
+function voKeyScore(ans,model){const tok=t=>t.replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(x=>x.length>2||/\d/.test(x));
+  const m=[...new Set(tok(model))].filter(w=>!/^(אם|את|של|על|עם|לא|כל|או|גם|רק|זה|הוא|היא|אז|כי|מה|יש|אין|שלו|אותו|לפי|בין|עד|כמו|כדי|אחרי|לפני|יותר)$/.test(w));
+  const a=new Set(tok(ans));const hit=m.filter(w=>a.has(w)||[...a].some(x=>x.length>3&&(x.includes(w)||w.includes(x))));return m.length?hit.length/m.length:0}
+async function voOral(){if(!oralVoice||view!=='oral'||!oralCur)return;voStop();const tok=VO.tok;const o=oralCur;
+  voBar('מקריא שאלה...');await say(o.q,tok);if(tok!==VO.tok)return;
+  voBar('מקשיב. ענה בקול. כשתסיים, שתוק 3 שניות או תגיד "סיימתי"');
+  const r=await hear(tok,true,t=>{voBar('שמעתי: '+t.slice(-120));const el=document.getElementById('oLive');if(el)el.textContent=t});
+  if(tok!==VO.tok)return;if(r&&r.err){oralVoice=false;voHide();return}
+  const said=r&&r.text||'';const cmd=voCmd(said);
+  if(cmd==='stop'){oralVoice=false;voStop();voHide();oralView();return}if(cmd==='rep')return voOral();
+  if(cmd==='skip'){oralCur=oralNext();oralShow=false;oralView();return}
+  let score,fb='';voBar('בודק את התשובה...');
+  const sf=said.length>3?await getSample():null;
+  if(sf){try{const q=`אתה בוחן בוועדת בקרה אווירית. השאלה: ${o.q}\nתשובה מלאה לפי החומר: ${o.a}\nמה שהנבחן אמר (תמלול דיבור, אולי עם שגיאות תמלול): ${said}\nהחזר JSON בלבד: {"score":0|1|2,"fb":"..."} כאשר 2 = כיסה את העיקר, 1 = חלקי, 0 = לא ידע או טעה. fb: משפט או שניים בעברית פשוטה, בלי מקפים ארוכים, שמחמיא קצר אם צריך ואומר בדיוק מה חסר או מה לא נכון.`;
+    const x=await sf([{role:'user',content:q}],{cache:false,modelTier:'default'});const j=JSON.parse((x.text||'').match(/\{[\s\S]*\}/)[0]);score=Math.max(0,Math.min(2,+j.score|0));fb=j.fb||''}catch(e){sf&&0}}
+  if(tok!==VO.tok)return;
+  if(score===undefined){const k=voKeyScore(said,o.a);score=k>=0.45?2:k>=0.2?1:0}
+  S.oral=S.oral||{};S.oral[o.id]=score;save();oralShow=true;oralView(said,score,fb);
+  const v=['לא ממש.','חלקית.','יפה, ידעת.'][score];
+  await say(v+' '+(fb?fb+' ':'')+(score<2?'התשובה המלאה: '+o.a:''),tok);if(tok!==VO.tok)return;
+  await new Promise(z=>setTimeout(z,700));if(tok!==VO.tok||!oralVoice)return;
+  oralCur=oralNext();oralShow=false;oralView()}
+
 // ---------- oral committee practice ----------
-let oralF='all',oralCur=null,oralShow=false;
+let oralF='all',oralCur=null,oralShow=false,oralVoice=false;
 function oralPool(){const L=window.ORAL||[];return oralF==='all'?L:oralF==='ofir'?L.filter(o=>o.ofir):L.filter(o=>o.ch===oralF)}
 function oralNext(){const S2=S.oral||{};const P=oralPool();if(!P.length)return null;
   const w=o=>{const r=S2[o.id];return r===undefined?3:r===0?4:r===1?2:0.5};
   let tot=P.reduce((t,o)=>t+w(o),0),x=Math.random()*tot;for(const o of P){x-=w(o);if(x<=0&&(!oralCur||o.id!==oralCur.id||P.length===1))return o}return P[0]}
-function oralView(){S.oral=S.oral||{};
+function oralView(said,score,fb){S.oral=S.oral||{};
   const L=window.ORAL||[],chs=CH.map(c=>c.id).filter(k=>L.some(o=>o.ch===k));
   const P=oralPool(),known=P.filter(o=>S.oral[o.id]===2).length,part=P.filter(o=>S.oral[o.id]===1).length;
   if(!oralCur||!P.includes(oralCur)){oralCur=oralNext();oralShow=false}
@@ -4326,22 +4397,26 @@ function oralView(){S.oral=S.oral||{};
   const chip=(k,t)=>`<button class="chip${oralF===k?' on':''}" data-of="${k}" style="${oralF===k?'background:#2a5b80;color:#fff':''}">${esc(t)}</button>`;
   app.innerHTML=`<header class="top"><button class="btn ghost" id="hm">→ בית</button><span class="pill">🎤 תרגול לוועדה</span></header>
   <p class="muted" style="margin:4px 0 10px">כמו בוועדה: קרא את השאלה, ענה בקול במשפטים מלאים, ורק אז פתח את התשובה ודרג את עצמך. שאלות שלא ידעת חוזרות יותר.</p>
+  <button class="btn ${oralVoice?'sec':'pri'} block" id="ovo" style="margin-bottom:10px">${oralVoice?'⏹ עצור מצב דיבור':'🎙️ מצב דיבור: הכלי שואל ואתה עונה בקול'}</button>
   <div class="tbnav">${chip('all','הכול')}${chip('ofir','ששאלו אצל אופיר')}${chs.map(k=>chip(k,SHORT[k]||k)).join('')}</div>
   <div class="muted" style="font-size:13px;margin:8px 0">ידעת ${known} · חלקית ${part} · מתוך ${P.length}</div>
   ${o?`<section class="card fade"><div class="muted" style="font-size:12px">${esc(c?c.t:'')}${o.ofir?' · נשאל אצל אופיר':''}</div>
    <h2 style="margin:6px 0 12px;line-height:1.5">${esc(o.q)}</h2>
+   ${oralVoice?`<div class="muted" style="font-size:14px;margin-bottom:8px">מה שאמרת: <span id="oLive">${esc(said||'')}</span></div>${fb?`<div style="margin-bottom:8px;padding:8px;border-radius:8px;background:${['rgba(255,107,107,.12)','rgba(255,193,7,.12)','rgba(63,210,154,.12)'][score]}">${esc(fb)}</div>`:''}`:''}
    ${oralShow?`<div style="line-height:1.8;border-top:1px solid #24384a;padding-top:10px">${esc(o.a)}</div>
     <div class="row" style="margin-top:12px"><button class="btn sec" data-or="0">לא ידעתי</button><button class="btn sec" data-or="1">חלקית</button><button class="btn pri" data-or="2">ידעתי</button></div>
     ${st>=0?`<button class="btn ghost block" id="ol" style="margin-top:8px">📚 לשיעור: ${esc(o.h)}</button>`:''}`
    :`<button class="btn pri block" id="osh">הצג תשובה ▸</button>`}
   </section>`:'<div class="card">אין שאלות בנושא הזה.</div>'}
   <details class="card" style="margin-top:12px"><summary style="cursor:pointer">כל השאלות ברשימה</summary><ol style="line-height:1.7;margin:8px 0 0">${P.map(x=>`<li>${S.oral[x.id]===2?'✅ ':S.oral[x.id]===1?'🟡 ':S.oral[x.id]===0?'❌ ':''}${esc(x.q)}</li>`).join('')}</ol></details>`;
-  $('#hm').onclick=()=>go('home');
+  $('#hm').onclick=()=>{oralVoice=false;voStop();voHide();go('home')};
+  $('#ovo').onclick=()=>{oralVoice=!oralVoice;if(oralVoice){if(!SR){oralVoice=false;toast('זיהוי דיבור עובד בכרום');return}oralShow=false;oralView();}else{voStop();voHide();oralView()}};
   app.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{oralF=b.dataset.of;oralCur=null;oralView()});
   const sh=$('#osh');if(sh)sh.onclick=()=>{oralShow=true;oralView()};
   app.querySelectorAll('[data-or]').forEach(b=>b.onclick=()=>{S.oral[o.id]=+b.dataset.or;save();oralCur=oralNext();oralShow=false;oralView();window.scrollTo(0,0)});
   const ol=$('#ol');if(ol)ol.onclick=()=>window.goLes(o.ch,st);
   setKeys(e=>{if(e.key===' '&&!oralShow){e.preventDefault();oralShow=true;oralView()}});
+  if(oralVoice&&!oralShow&&said===undefined)voOral();
 }
 function tablesView(){
   app.innerHTML=`<div class="top"><button class="btn ghost" id="hm">→ בית</button></div><h1 style="margin:6px 0 4px">📋 טבלאות לשינון</h1>
@@ -4474,10 +4549,11 @@ function question(){
     h+=`<div id="flash"><button class="btn pri block" id="show">נסה להיזכר, ואז הצג תשובה</button><div class="hint">רווח = הצג תשובה</div></div><div id="after"></div>`;
   }
   app.innerHTML=h;
-  $('#quit').onclick=()=>{session=null;go('home')};
+  $('#quit').onclick=()=>{voStop();voHide();session=null;go('home')};
   s.answered=false;
   if(c.w){
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.k));
+    if(s.voice)setTimeout(voExam,50);
     setKeys(e=>{const li=LET.indexOf(e.key);if(!s.answered&&li>=0&&li<s.opts.length){pickOpt(li);return}if(!s.answered&&/^[1-4]$/.test(e.key)&&+e.key<=s.opts.length)pickOpt(+e.key-1);else if(s.answered&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}});
   } else {
     const show=()=>{$('#flash').innerHTML=`<div class="reveal fade"><div class="muted" style="font-size:13px">תשובה</div><div class="a">${esc(c.a)}</div>${c.e?`<div class="muted" style="margin-top:6px">${esc(c.e)}</div>`:''}${xb(id,null)}</div>
@@ -4518,7 +4594,7 @@ function selfGrade(ok){
 }
 function next(){
   const s=session;s.i++;
-  if(s.i>=s.q.length){go('end');return}
+  if(s.i>=s.q.length){if(s.voice){voStop();voHide();go('end');const t=VO.tok;const ids=Object.keys(s.first);say(`סיימת. ${s.okFirst} נכונות מתוך ${ids.length}.`,t);return}go('end');return}
   go('q');
 }
 function examEnd(){
@@ -4553,7 +4629,7 @@ function endScreen(){
   if(s.wrongIds.length){h+=`<h3 class="sec">מה כדאי לחזק</h3><div class="card"><ul class="list">${s.wrongIds.map(id=>{const c=CARDS[id];return `<li><div class="qq">${esc(c.q)}</div><div class="aa">${esc(c.a)}</div>${c.e?`<div class="muted" style="font-size:13.5px">${esc(c.e)}</div>`:''}${xb(id,null)}</li>`}).join('')}</ul></div>`}
   app.innerHTML=h;$('#hm').onclick=()=>{session=null;go('home')};
 }
-let exSel=null, exN=60;
+let exSel=null, exN=60, exVoice=false;
 function examSetup(){
   if(!exSel)exSel=new Set(CH.map(c=>c.id));
   let h=`<header class="top"><button class="btn ghost" data-home>→ חזרה</button><span class="pill">מבחן תרגול</span></header>
@@ -4562,14 +4638,16 @@ function examSetup(){
   <div class="row" style="margin:6px 0 12px"><button class="btn ghost" id="all" style="padding:6px 8px">בחר הכל</button><button class="btn ghost" id="none" style="padding:6px 8px">נקה</button></div>
   <div class="muted" style="font-size:13px;margin-bottom:6px">מספר שאלות</div>
   <div class="seg">${[10,30,60].map(v=>`<button data-n="${v}" class="${exN===v?'on':''}">${v}</button>`).join('')}</div>
-  <button class="btn pri block" id="startEx" style="margin-top:14px">התחל מבחן ▸</button></div>`;
+  <button class="btn sec block" id="exVo" style="margin-top:12px">${exVoice?'🎙️ בדיבור: פועל (הכלי מקריא, אתה אומר מספר)':'🎙️ מבחן בדיבור: כבוי'}</button>
+  <button class="btn pri block" id="startEx" style="margin-top:10px">התחל מבחן ▸</button></div>`;
   app.innerHTML=h;
   app.querySelector('[data-home]').onclick=()=>go('home');
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;exSel.has(c)?exSel.delete(c):exSel.add(c);examSetup()});
   app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{exN=+b.dataset.n;examSetup()});
   $('#all').onclick=()=>{exSel=new Set(CH.map(c=>c.id));examSetup()};
   $('#none').onclick=()=>{exSel=new Set();examSetup()};
-  $('#startEx').onclick=()=>examStart([...exSel],exN);
+  $('#exVo').onclick=()=>{if(!SR){toast('זיהוי דיבור עובד בכרום');return}exVoice=!exVoice;examSetup()};
+  $('#startEx').onclick=()=>{examStart([...exSel],exN);if(session&&exVoice){session.voice=true;voExam()}};
 }
 function weakList(){
   const ids=Object.keys(S.c).filter(id=>S.c[id].x>0).sort((a,b)=>(S.c[b].x-S.c[a].x)||(S.c[a].b-S.c[b].b)).slice(0,40);
