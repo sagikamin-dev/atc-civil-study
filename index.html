@@ -4539,8 +4539,33 @@ const FU={
 'מה ההבדל בין RNAV ל-RNP?':[['מה זו גישת RNP?',`גישה לפי GPS, בלי ILS. למשל RNP 26 בנתב"ג.`]],
 'תסביר על מעגלי המתנה':[['מה נותנים למטוס בהמתנה כשצפוי עיכוב?',`EAT, הזמן הצפוי ליציאה מההמתנה. נותנים בעיכוב של 10 דקות ומעלה, ומעדכנים בשינוי של 5 דקות ומעלה.`]],
 };
+
+// chart-based oral questions: always shown with the chart
+const CHQ={
+'מה ה-IAF והשלבים בגישת ILS RWY 12 לנתב"ג?':'c12',
+'למה גישת VOR 33 לראש פינה רק לקטגוריות A ו-B?':'rop33',
+'מה ההבדל בין LNAV ל-LNAV/VNAV בגישת RNP?':'rnp26',
+'למה ב-SID ממסלול 26 מטוס ל-SALAM יוצא קודם מערבה?':'sid26'};
+const CHNEW=[
+['לפי הדפית: תעבור איתי על הגישה ל-ILS RWY 30, מ-HADAS ועד הנחיתה.',`HADAS (IAF) ב-6,000, 121° ל-RABIN ב-6,000, GINTU ב-6,000, GITAY בין 5,000 ל-6,000, SHIRA ב-4,000, ROSSO ב-3,800, ומשם ל-MOSHE, ה-IF, ב-3,700.
+מ-MOSHE סופית 296°. ה-FAP ב-8.7 מייל מהמפתן ב-3,200, ומשם יורדים על GP של 3.2° עד המסלול.
+המינימום לפי הקטגוריה בטבלה: A 271(141) עד D 302(172).`,'charts','דפית 5: ILS RWY 30, בן גוריון','ils30'],
+['לפי הדפית: מה ההליכה סביב מ-ILS 30, ולמה יש בה שיפוע מינימלי?',`ממשיכים 296° (עד 185 קשר). ב-700 ומעלה, ולא לפני קצה המסלול (DER 30), פונים שמאלה ישירות ל-BG050 ב-3,000 (עד 220 קשר). משם 270° בטיפוס ל-5,000, ויוצרים קשר.
+כדי להגיע ל-BG050 ב-3,000 נדרש שיפוע של 5.9%, בגלל מגבלות מרחב. מי שלא יכול, מודיע לפיקוח.`,'charts','דפית 5: ILS RWY 30, בן גוריון','ils30'],
+['לפי הדפית: מטוס קטגוריה C בגישת ILS 12. מה המינימום שלו?',`תלוי בשיפוע הטיפוס שהוא יכול לבצע בהליכה סביב. ב-2.5%: 320(217). ב-4.5%: 269(166). מטוס שמטפס חזק יותר מתרחק מהר יותר מהמכשולים, ולכן מותר לו לרדת נמוך יותר.
+אם ה-GP לא עובד: 700(597), כמו גישת LOC.`,'charts','דפית 3: ILS RWY 12 CAT I, בן גוריון','c12'],
+['לפי הדפית: מה ההליכה סביב מראש פינה?',`טיפוס ל-4,000. פונים ימינה ל-DALIT (ROP R353/D4.9), ושוב ימינה ליירוט רדיאל 005 חזרה ל-VOR, ב-3,000 ומעלה. משם דרומה על רדיאל 185 עד BARZI ב-4,000, ונכנסים להמתנה.`,'charts','דפית 7: VOR RWY 33, ראש פינה','rop33'],
+['לפי הדפית: תעבור איתי על גישת RNP 26.',`RABIN, ה-IAF, ב-3,800 (עד 210 קשר). 136° ל-GINTU ב-3,800, פנייה ל-225° ל-LASRI, ה-IF, ב-3,400 (עד 185). משם 255° ל-BG07E, ה-FAF, ב-2,500, ויורדים בשיפוע 3.0° עד ה-MAPt, המפתן של 26.
+במינימות יש שתי שורות: LNAV בלבד 590(470), ו-LNAV/VNAV בין 390(270) ל-450(330) לפי הקטגוריה.`,'charts','דפית 6: RNP RWY 26, בן גוריון','rnp26'],
+['לפי הדפית: מה ההבדל בין AMMOS 1A ל-AMMOS 1B, ואיפה הם נגמרים?',`שניהם מגיעים מהים דרך ZUKKO, KONFO ו-AMMOS עד VETEK. משם 1A ממשיך ישר ל-DIVLA ול-TADOV. 1B פונה דרומה דרך BAGAG, PITAT ו-YAMIT, ורק אז ל-TADOV.
+שניהם נגמרים ב-TADOV, ה-IAF של הגישה למסלול 21.`,'charts','דפית 9: STAR RWY 21, בן גוריון','star21'],
+['לפי הדפית: מטוס ב-DAFNA1E לא הגיע ל-8,000 ב-KESEF. מה הוא עושה?',`ממשיך על 269°, מודיע לפיקוח, ומחכה להוראות (הערה 2 בדפית).
+להשוואה, ב-SALAM4E ו-TOMAL4E: אם לא הגיע ל-7,000 ב-ORLEV, ממשיך 269° עד 7,000 ואז פונה ימינה ל-NOGAH (הערה 1).`,'charts','דפית 8: SID RWY 26, בן גוריון','sid26'],
+];
 window.ORAL.forEach(o=>{if(X[o.q])o.a=X[o.q];if(FU[o.q])o.f=FU[o.q]});
 NEW.forEach((n,i)=>window.ORAL.push({id:'on'+i,q:n[0],a:n[1],ch:n[2],h:n[3],ofir:false}));
+CHNEW.forEach((n,i)=>window.ORAL.push({id:'oc'+i,q:n[0],a:n[1],ch:n[2],h:n[3],img:n[4],ofir:false}));
+window.ORAL.forEach(o=>{if(CHQ[o.q])o.img=CHQ[o.q]});
 })();
 
 // ---- Spell out acronyms in lesson text: on first use, and again as a reminder after a long gap (Dec 4) ----
@@ -4954,6 +4979,7 @@ function oralView(){S.oral=S.oral||{};
   <div class="muted" style="font-size:13px;margin:8px 0">ידעת ${known} · חלקית ${part} · מתוך ${P.length}</div>
   ${o?`<section class="card fade"><div class="muted" style="font-size:12px">${esc(c?c.t:'')}${o.ofir?' · נשאל אצל אופיר':''}</div>
    <h2 style="margin:6px 0 12px;line-height:1.5">${esc(o.q)}</h2>
+   ${o.img?chartHTML(o.img):''}
    ${oralShow?`<div style="line-height:1.8;border-top:1px solid #24384a;padding-top:10px">${esc(o.a).replace(/\n/g,'<div style="height:8px"></div>')}</div>
     ${(o.f||[]).map(([fq,fa])=>`<details style="margin-top:10px;border:1px dashed #2e4a63;border-radius:10px;padding:8px 10px"><summary style="cursor:pointer;font-weight:600">↪ שאלת המשך: ${esc(fq)}</summary><div style="line-height:1.8;margin-top:6px">${esc(fa).replace(/\n/g,'<div style="height:8px"></div>')}</div></details>`).join('')}
     <div class="row" style="margin-top:12px"><button class="btn sec" data-or="0">לא ידעתי</button><button class="btn sec" data-or="1">חלקית</button><button class="btn pri" data-or="2">ידעתי</button></div>
